@@ -14,6 +14,8 @@ export const siteConfig = {
     twitter: '',
     email: 'mailto:help@pdfcharger.com',
   },
+  // Google AdSense publisher ID (must match public/ads.txt)
+  adsenseClient: 'ca-pub-8322808544717609',
   creator: 'PDFCharger',
   keywords: [
     'PDF tools',

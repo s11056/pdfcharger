@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   },
 };
 
+// No ads in the desktop app, only on the website
+const adsenseClient = process.env.TAURI_ENV ? null : siteConfig.adsenseClient;
+
 // Root layout - provides the basic HTML structure
 // The actual layout with i18n is in [locale]/layout.tsx
 export default function RootLayout({
@@ -47,6 +50,16 @@ export default function RootLayout({
           data-coi="true"
           async
         />
+        {adsenseClient && (
+          <>
+            <meta name="google-adsense-account" content={adsenseClient} />
+            <script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+              crossOrigin="anonymous"
+            />
+          </>
+        )}
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
         {children}

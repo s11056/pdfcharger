@@ -1,5 +1,8 @@
 /*! coi-serviceworker v0.1.7 - modified for PDFCharger & LibreOffice WASM */
 let coepCredentialless = false;
+// Only pages that run LibreOffice WASM are cross-origin isolated; isolating the
+// rest would block ad iframes. Keep in sync with the page rules in public/_headers.
+const ISOLATED_PATH = /\/(?:[a-z]{2}(?:-[A-Z]{2})?)\/(?:tools\/(?:word-to-pdf|excel-to-pdf|pptx-to-pdf|rtf-to-pdf|merge-pdf)|workflow|studio)(?:\/|$)/;
 if (typeof window === 'undefined') {
   self.addEventListener('install', () => self.skipWaiting());
   self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
@@ -20,6 +23,9 @@ if (typeof window === 'undefined') {
     if (r.cache === 'only-if-cached' && r.mode !== 'same-origin') return;
 
     const url = new URL(r.url);
+    // Leave other origins (ads, fonts) and pages that don't need isolation alone
+    if (url.origin !== self.location.origin) return;
+    if (r.mode === 'navigate' && !ISOLATED_PATH.test(url.pathname)) return;
     // CRITICAL: Bypass heavy WASM binaries and data files to prevent ServiceWorker
     // memory exhaustion, but allow scripts (.js) through so they receive CORP/COEP headers.
     const isHeavyBinary =
@@ -58,6 +64,7 @@ if (typeof window === 'undefined') {
     // Only register if we are in a browser environment and NOT already crossOriginIsolated
     if (typeof window === 'undefined') return;
     if (window.crossOriginIsolated) return;
+    if (!ISOLATED_PATH.test(window.location.pathname)) return;
 
     const n = navigator;
     if (!n || !n.serviceWorker) return;

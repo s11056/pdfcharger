@@ -12,18 +12,49 @@
   X-XSS-Protection: 1; mode=block
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  # Required for SharedArrayBuffer (LibreOffice WASM pthreads)
+  Cross-Origin-Resource-Policy: cross-origin
+
+# Cross-origin isolation (needed for SharedArrayBuffer in LibreOffice WASM) is
+# limited to the pages that run LibreOffice. Isolated pages block cross-origin
+# iframes, which would stop ads from showing anywhere else on the site.
+# Keep this list in sync with ISOLATED_PATH in public/coi-serviceworker.js.
+/:lang/tools/word-to-pdf/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
-  Cross-Origin-Resource-Policy: cross-origin
+
+/:lang/tools/excel-to-pdf/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/:lang/tools/pptx-to-pdf/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/:lang/tools/rtf-to-pdf/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/:lang/tools/merge-pdf/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/:lang/workflow/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/:lang/studio/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
 
 # HTML pages - no cache, always revalidate
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
-# JavaScript files - immutable cache (hashed filenames)
+# JavaScript files - immutable cache (hashed filenames). COEP lets them run as
+# workers on the isolated pages above; it has no effect elsewhere.
 /*.js
   Cache-Control: public, max-age=31536000, immutable
+  Cross-Origin-Embedder-Policy: require-corp
 
 # CSS files - immutable cache (hashed filenames)
 /*.css
@@ -94,8 +125,8 @@
   Content-Type: application/octet-stream
   Content-Encoding: gzip
 
-# Cross-origin isolation headers come from /* above. Repeating them here makes
-# the host send each header twice, and Chrome then refuses to start the
+# The worker script gets COEP from the /*.js rule. Repeating it here makes the
+# host send the header twice, and Chrome then refuses to start the
 # LibreOffice worker ("Worker load timeout").
 /libreoffice-wasm/*
   Cache-Control: public, max-age=31536000, immutable
@@ -104,6 +135,7 @@
 /*.mjs
   Cache-Control: public, max-age=31536000, immutable
   Content-Type: application/javascript
+  Cross-Origin-Embedder-Policy: require-corp
 
 # PDF.js viewer MJS files
 /pdfjs-viewer/*.mjs
