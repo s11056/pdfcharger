@@ -10,6 +10,18 @@ import { siteConfig } from '@/config/site';
 import { type Locale, localeConfig, locales } from '@/lib/i18n/config';
 import type { Tool, ToolContent } from '@/types/tool';
 import { getBasePath } from '@/lib/utils/path';
+import { INDEXED_LOCALES, isLocaleIndexed, isToolIndexed } from '@/config/indexing';
+
+const INDEX_ROBOTS: Metadata['robots'] = {
+  index: true,
+  follow: true,
+  'max-snippet': -1,
+  'max-image-preview': 'large',
+  'max-video-preview': -1,
+};
+
+// Keep following links so crawlers still reach the indexed pages
+const NOINDEX_ROBOTS: Metadata['robots'] = { index: false, follow: true };
 
 /**
  * Base metadata configuration
@@ -70,6 +82,18 @@ export function getAlternateUrls(path: string = ''): Record<string, string> {
 }
 
 /**
+ * hreflang alternates limited to the locales that are indexed
+ */
+function getIndexedAlternateUrls(path: string = ''): Record<string, string> {
+  const all = getAlternateUrls(path);
+  const indexed: Record<string, string> = { 'x-default': all['x-default'] };
+  for (const locale of INDEXED_LOCALES) {
+    indexed[locale] = all[locale];
+  }
+  return indexed;
+}
+
+/**
  * Generate base metadata for any page
  */
 export function generateBaseMetadata(options: PageMetadataOptions): Metadata {
@@ -95,15 +119,7 @@ export function generateBaseMetadata(options: PageMetadataOptions): Metadata {
     authors: [{ name: siteConfig.creator }],
     creator: siteConfig.creator,
     publisher: siteConfig.name,
-    robots: noIndex
-      ? { index: false, follow: false }
-      : {
-        index: true,
-        follow: true,
-        'max-snippet': -1,
-        'max-image-preview': 'large',
-        'max-video-preview': -1,
-      },
+    robots: noIndex || !isLocaleIndexed(locale) ? NOINDEX_ROBOTS : INDEX_ROBOTS,
     icons: {
       icon: '/favicon.svg',
       shortcut: '/favicon.svg',
@@ -111,7 +127,7 @@ export function generateBaseMetadata(options: PageMetadataOptions): Metadata {
     },
     alternates: {
       canonical: canonicalUrl,
-      languages: getAlternateUrls(path),
+      languages: getIndexedAlternateUrls(path),
     },
     openGraph: {
       type: 'website',
@@ -167,9 +183,10 @@ export function generateToolMetadata(options: ToolMetadataOptions): Metadata {
   return generateBaseMetadata({
     locale,
     path,
-    title: content.title,
+    title: content.seoTitle ?? content.title,
     description: content.metaDescription,
     keywords: enhancedKeywords,
+    noIndex: !isToolIndexed(locale, tool.id),
   });
 }
 
@@ -277,8 +294,10 @@ export function generateBlogMetadata(options: {
   }
   if (availableLocales.includes('en')) languages['x-default'] = getCanonicalUrl('en', path);
 
+  // Blog posts are translated by hand, so every locale they exist in is indexed
   return {
     ...base,
+    robots: INDEX_ROBOTS,
     alternates: {
       canonical: getCanonicalUrl(locale, path),
       languages,

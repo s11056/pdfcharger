@@ -2,6 +2,7 @@
 title: Best Free Browser-Based PDF Tools of 2027 - Why They Are Replacing Upload Sites
 description: For years, editing a PDF online meant uploading it to someone's server. In 2027 that's changing. Why browser-based PDF tools are faster, safer and free.
 date: 2026-11-18
+updated: 2026-11-30
 tools: [edit-pdf, merge-pdf, compress-pdf, ocr-pdf]
 ---
 
@@ -91,6 +92,26 @@ And for security-minded readers: [how to redact a PDF properly](/en/blog/how-to-
 ## Open source makes it verifiable
 
 There's one more step beyond "trust us": letting anyone read the code. PDFCharger is **open source** under the AGPL-3.0 licence, so anyone can inspect exactly what happens to a file. Combined with local processing, that's about as transparent as a PDF tool can be.
+
+## Questions to ask any PDF website
+
+Whichever tool you use, a few questions tell you a lot about how it treats your documents:
+
+1. **Does the file leave my device?** Check with your browser's Network tab, as described above. An upload shows up as a large outgoing request.
+2. **If it's uploaded, where is it stored, and for how long?** A trustworthy service says so plainly in its privacy policy, with a specific deletion period.
+3. **Who runs the site?** Look for a real About page and a working way to contact the people behind it.
+4. **Is the code public?** Open source doesn't guarantee good behaviour, but it lets anyone check.
+5. **What's the business model?** Free sites are paid for somehow: advertising, a paid tier, or something less obvious. PDFCharger is supported by ads, which never see your documents because the documents never leave your device.
+
+## Frequently asked questions
+
+**Is browser-based processing slower?** For most jobs it's faster, because there's no upload or download wait. Very heavy tasks on an older phone can be slower than a powerful server, but your document stays private.
+
+**Why do some tools take longer the first time?** Larger engines, such as the Office converter or OCR language data, download once and are then cached by your browser. After that they start quickly.
+
+**Can a browser tool still steal my file?** A page could, in principle, be written to upload files quietly. That's exactly why the Network tab check and open source code matter: they let you verify rather than trust.
+
+**Do browser tools work without an internet connection?** The page and its engines need to load first. After that, the processing itself doesn't need a connection.
 
 ## The short version
 

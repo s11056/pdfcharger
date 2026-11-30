@@ -2,6 +2,7 @@
 title: How to See and Remove Hidden Metadata from a PDF
 description: PDFs can reveal your name, software, edit dates and old versions of the text. How to check what a PDF says about you and remove it, free and privately.
 date: 2026-11-19
+updated: 2026-11-30
 tools: [view-metadata, remove-metadata, deep-sanitize, sanitize-pdf]
 ---
 
@@ -50,6 +51,39 @@ Before sending anything important:
 1. check it with View Metadata;
 2. remove or correct what shouldn't be there;
 3. for public or sensitive documents, run Sanitize or Deep Sanitize as the last step.
+
+## What each field can give away
+
+It helps to know what you're looking at when you open [View Metadata](/en/tools/view-metadata/):
+
+- **Author.** Often filled in automatically from the user name on the computer that made the file. It can be your full name, a colleague's name, or the name of whoever made the template you started from.
+- **Title.** Word processors often copy this from the first file the template was saved as, so a "new" report can still be titled with an old project or client name.
+- **Subject and keywords.** Rarely filled in on purpose, but sometimes left over from internal filing systems.
+- **Creator and producer.** The program used to write the document and the one that turned it into a PDF, often with version numbers. That can reveal what software an organisation uses, or that a "scanned original" was actually made in an editor.
+- **Creation and modification dates.** These show when a document was really written and last changed. That can contradict the date printed on the page.
+
+## Situations where it matters
+
+- **Job applications.** Recruiters do sometimes look at file properties. A CV whose author field shows someone else's name, or a template title, looks careless.
+- **Anonymous review.** Peer review, tenders and grading are often meant to be blind. The author field can undo that instantly.
+- **Publishing online.** Anything you post can be downloaded and inspected by anyone. Internal names and software versions are best left out.
+- **Disputes and negotiations.** Modification dates and earlier versions left inside a file can show who changed what and when. If you didn't mean to share that history, clean the file before sending it.
+
+## Check your work
+
+After cleaning a file, open the new copy in View Metadata again. The fields you removed should be empty. If you used [Deep Metadata Sanitizer](/en/tools/deep-sanitize/), the file is rebuilt, so the XMP block and earlier saved versions are gone as well.
+
+It's also worth reading the visible pages one last time. Headers, footers, tracked-change notes printed into the page, and file paths in footers ("C:\Users\…\Draft v7.docx") are part of the content, not the metadata, so no metadata tool will touch them. Remove those in the original document, or redact them.
+
+## Stop it at the source
+
+You can reduce how much metadata your documents collect in the first place:
+
+- In your word processor, check the document properties before exporting to PDF and clear anything you don't want.
+- Set the author name in your software's settings to how you'd like to appear, or leave it blank.
+- When starting from a template, use "save as new" and clear the old title.
+
+These habits don't replace a final check, but they mean there's less to clean.
 
 ## The short version
 

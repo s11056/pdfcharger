@@ -1,17 +1,18 @@
 /**
  * Sitemap Generation
- * Generates sitemap.xml for all pages across all locales
+ * Generates sitemap.xml for the indexed pages (see config/indexing)
  * 
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap
  */
 
 import { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
-import { locales, type Locale } from '@/lib/i18n/config';
+import { type Locale } from '@/lib/i18n/config';
 import { getAllTools } from '@/config/tools';
 import { COMPRESS_PRESETS } from '@/config/compress-presets';
 import { TOOL_CATEGORIES } from '@/types/tool';
 import { getAllPosts, getBlogLocales } from '@/lib/blog/posts';
+import { INDEXED_LOCALES, isToolIndexed } from '@/config/indexing';
 
 // Required for static export
 export const dynamic = 'force-static';
@@ -67,7 +68,7 @@ function generateLocaleEntries(locale: Locale, lastModified: Date): MetadataRout
   }
 
   // Add tool pages
-  const tools = getAllTools();
+  const tools = getAllTools().filter((tool) => isToolIndexed(locale, tool.id));
   for (const tool of tools) {
     entries.push({
       url: `${siteConfig.url}/${locale}/tools/${tool.slug}/`,
@@ -107,8 +108,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   const allEntries: MetadataRoute.Sitemap = [];
   
-  // Generate entries for each locale
-  for (const locale of locales) {
+  // Only locales with original content; the rest are noindex (see config/indexing)
+  for (const locale of INDEXED_LOCALES) {
     const localeEntries = generateLocaleEntries(locale, lastModified);
     allEntries.push(...localeEntries);
   }
@@ -141,10 +142,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
  * Useful for testing and validation
  */
 export function getSitemapUrlCount(): number {
-  const tools = getAllTools();
-  const staticPagesCount = STATIC_PAGES.length;
-  const toolPagesCount = tools.length;
-  const localesCount = locales.length;
-  
-  return (staticPagesCount + toolPagesCount + TOOL_CATEGORIES.length + COMPRESS_PRESETS.length) * localesCount;
+  return INDEXED_LOCALES.reduce((count, locale) => {
+    const toolPagesCount = getAllTools().filter((tool) => isToolIndexed(locale, tool.id)).length;
+    return count + STATIC_PAGES.length + toolPagesCount + TOOL_CATEGORIES.length + COMPRESS_PRESETS.length;
+  }, 0);
 }

@@ -3,18 +3,21 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { Mail, MessageSquare, Github, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Mail, MessageSquare, Github, Send, CheckCircle } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { type Locale } from '@/lib/i18n/config';
+import { siteConfig } from '@/config/site';
+
+const CONTACT_EMAIL = siteConfig.links.email;
 
 interface ContactPageClientProps {
   locale: Locale;
 }
 
-type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
+type FormStatus = 'idle' | 'success';
 
 export default function ContactPageClient({ locale }: ContactPageClientProps) {
   const t = useTranslations('contactPage');
@@ -33,14 +36,14 @@ export default function ContactPageClient({ locale }: ContactPageClientProps) {
       title: t('methods.email.title'),
       description: t('methods.email.description'),
       action: t('methods.email.action'),
-      href: 'mailto:help@pdfcharger.com',
+      href: CONTACT_EMAIL,
     },
     {
       icon: Github,
       title: t('methods.github.title'),
       description: t('methods.github.description'),
       action: t('methods.github.action'),
-      href: 'https://github.com/s11056/pdfcharger',
+      href: siteConfig.links.github,
     },
   ];
 
@@ -49,14 +52,15 @@ export default function ContactPageClient({ locale }: ContactPageClientProps) {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // The site has no backend, so the form hands the message to the visitor's email app
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setFormStatus('submitting');
-
-    // Simulate form submission (in a real app, this would send to an API)
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    // For demo purposes, always succeed
+    const subjectLabel = formData.subject
+      ? t(`form.fields.subject.options.${formData.subject}` as 'form.fields.subject.options.general')
+      : '';
+    const subject = `[${tCommon('brand')}] ${subjectLabel}`.trim();
+    const body = `${formData.message}\n\n— ${formData.name} <${formData.email}>`;
+    window.location.href = `${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setFormStatus('success');
     setFormData({ name: '', email: '', subject: '', message: '' });
   };
@@ -83,7 +87,7 @@ export default function ContactPageClient({ locale }: ContactPageClientProps) {
         {/* Contact Methods */}
         <section className="py-12">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
               {contactMethods.map((method, index) => {
                 const Icon = method.icon;
                 return (
@@ -228,24 +232,9 @@ export default function ContactPageClient({ locale }: ContactPageClientProps) {
                       />
                     </div>
 
-                    {formStatus === 'error' && (
-                      <div className="flex items-center gap-2 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
-                        <AlertCircle className="h-5 w-5 flex-shrink-0" />
-                        <p className="text-sm">
-                          {t('form.error')}
-                        </p>
-                      </div>
-                    )}
-
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      className="w-full"
-                      loading={formStatus === 'submitting'}
-                      disabled={formStatus === 'submitting'}
-                    >
-                      {formStatus === 'submitting' ? t('form.submit.loading') : t('form.submit.default')}
-                      {formStatus !== 'submitting' && <Send className="ml-2 h-4 w-4" />}
+                    <Button type="submit" variant="primary" className="w-full">
+                      {t('form.submit.default')}
+                      <Send className="ml-2 h-4 w-4" />
                     </Button>
                   </form>
                 </Card>

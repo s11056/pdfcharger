@@ -2,6 +2,7 @@
 title: How to Compress a PDF Without Uploading It
 description: Shrink a PDF right in your browser so it never touches anyone's server. Step-by-step guide, which settings to pick, and how to check nothing was uploaded.
 date: 2026-11-17
+updated: 2026-11-30
 tools: [compress-pdf]
 ---
 
@@ -69,6 +70,31 @@ PDFCharger is also [open source](https://github.com/s11056/pdfcharger), so anyon
 - **Text-only PDFs are already compact.** If a report made in Word barely shrinks, that's normal: there's little to remove.
 - **Remove pages you don't need first.** Deleting a few image-heavy pages often saves more than any compression setting. [Delete Pages](/en/tools/delete-pages/) also runs in your browser.
 - **Compress the final version.** Compress once, at the end. Repeatedly compressing an already-compressed file mainly costs quality.
+
+## How much smaller will my file get?
+
+It depends almost entirely on what's inside the PDF.
+
+- **Scans and phone photos** shrink the most. Images are usually stored at a higher quality than you need on screen, and that's where compression has room to work.
+- **Reports with charts and pictures** shrink moderately. The images get smaller; the text stays as it was.
+- **Text-only documents** exported from a word processor are already compact. A small reduction is normal, and there's little more to gain.
+- **Files that were already compressed** won't shrink much again. Compressing twice mostly costs quality.
+
+If you need a specific number, say under 2 MB for an email or under 200 KB for a form, use the target size option rather than guessing at quality levels. It's described in [How to compress a PDF to an exact size](/en/blog/compress-pdf-to-100kb/).
+
+## Compressing several files at once
+
+Compress PDF accepts up to ten files at a time. Each one is compressed separately with the same settings, the original and new sizes are shown side by side, and you can download them all as a ZIP. It's handy for a folder of scanned receipts or a set of documents for one application.
+
+## Frequently asked questions
+
+**Does compression remove anything from the document?** With Standard and Condense, text, links and form fields stay intact; only how the data is stored changes. Photon turns pages into images, so text is no longer selectable and links and forms are lost. The tool warns you before you use it.
+
+**Can I compress a password-protected PDF?** Remove the password first with [Decrypt PDF](/en/tools/decrypt-pdf/), compress, and then protect it again with [Encrypt PDF](/en/tools/encrypt-pdf/) if needed.
+
+**Why is the compressed file sometimes bigger?** Occasionally a file is already stored very efficiently, and rewriting it adds a little overhead. If that happens, keep the original; it's already as small as it reasonably gets.
+
+**Does it work offline?** Once the page and the compression engine have loaded, the work happens on your device. The engine is cached by your browser, so later visits start faster.
 
 ## The short version
 

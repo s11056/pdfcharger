@@ -112,7 +112,7 @@ function ToolHeader({ tool, content }: { tool: Tool; content: ToolContent }) {
         <IconComponent className="h-8 w-8" />
       </div>
       <h1 className="font-display mb-3 text-3xl font-extrabold text-[hsl(var(--color-foreground))] sm:text-5xl" data-testid="tool-page-title" itemProp="name">
-        {content.title || humanizeToolId(tool.id)}
+        {content.seoTitle || content.title || humanizeToolId(tool.id)}
       </h1>
       <p className="mx-auto mb-5 max-w-2xl text-lg leading-relaxed text-[hsl(var(--color-muted-foreground))]" data-testid="tool-page-subtitle" itemProp="description">
         {content.metaDescription}
@@ -139,7 +139,7 @@ function DescriptionSection({ description }: { description: string }) {
         {t('tools.about')}
       </h2>
       <div
-        className="prose prose-sm max-w-none rounded-[var(--radius-lg)] border border-[hsl(var(--color-border))] bg-[hsl(var(--color-surface))] p-6 leading-relaxed text-[hsl(var(--color-foreground)/0.85)] sm:p-8 sm:text-base"
+        className="pc-prose max-w-none rounded-[var(--radius-lg)] border border-[hsl(var(--color-border))] bg-[hsl(var(--color-surface))] p-6 leading-relaxed text-[hsl(var(--color-foreground)/0.85)] sm:p-8 sm:text-base"
         dangerouslySetInnerHTML={{ __html: sanitizedDescription }}
       />
     </section>

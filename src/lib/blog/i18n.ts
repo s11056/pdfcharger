@@ -24,6 +24,12 @@ export interface BlogStrings {
   /** Heading above the English-only posts on a translated blog index */
   moreInEnglish: string;
   noPosts: string;
+  /** "By the {brand} team" */
+  byline: string;
+  /** Note under each post saying how it was checked; {brand} is replaced */
+  testedNote: string;
+  /** Link text after testedNote, pointing to the contact page */
+  reportIssue: string;
 }
 
 export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
@@ -39,6 +45,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'Open tool',
     moreInEnglish: 'More guides in English',
     noPosts: 'No posts yet.',
+    byline: 'By the {brand} team',
+    testedNote: 'Every step in this guide was checked against the tools on {brand} on the date shown above. Found something out of date?',
+    reportIssue: 'Tell us',
   },
   ja: {
     title: 'PDF ガイドとヒント',
@@ -52,6 +61,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'ツールを開く',
     moreInEnglish: '英語のガイド',
     noPosts: 'まだ記事はありません。',
+    byline: '{brand} チーム',
+    testedNote: 'このガイドの手順は、上記の日付時点の {brand} のツールで確認しています。内容が古くなっていたら',
+    reportIssue: 'お知らせください',
   },
   ko: {
     title: 'PDF 가이드와 팁',
@@ -65,6 +77,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: '도구 열기',
     moreInEnglish: '영어 가이드 더 보기',
     noPosts: '아직 글이 없습니다.',
+    byline: '{brand} 팀',
+    testedNote: '이 가이드의 모든 단계는 위에 표시된 날짜에 {brand} 도구로 확인했습니다. 오래된 내용을 발견하셨나요?',
+    reportIssue: '알려 주세요',
   },
   es: {
     title: 'Guías y consejos sobre PDF',
@@ -78,6 +93,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'Abrir herramienta',
     moreInEnglish: 'Más guías en inglés',
     noPosts: 'Aún no hay artículos.',
+    byline: 'Por el equipo de {brand}',
+    testedNote: 'Cada paso de esta guía se comprobó con las herramientas de {brand} en la fecha indicada arriba. ¿Algo está desactualizado?',
+    reportIssue: 'Avísanos',
   },
   fr: {
     title: 'Guides et astuces PDF',
@@ -91,6 +109,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: "Ouvrir l'outil",
     moreInEnglish: 'Plus de guides en anglais',
     noPosts: "Aucun article pour l'instant.",
+    byline: 'Par l\'équipe {brand}',
+    testedNote: 'Chaque étape de ce guide a été vérifiée avec les outils {brand} à la date indiquée ci-dessus. Quelque chose n\'est plus à jour ?',
+    reportIssue: 'Signalez-le-nous',
   },
   de: {
     title: 'PDF-Ratgeber & Tipps',
@@ -104,6 +125,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'Tool öffnen',
     moreInEnglish: 'Weitere Ratgeber auf Englisch',
     noPosts: 'Noch keine Beiträge.',
+    byline: 'Vom {brand}-Team',
+    testedNote: 'Jeder Schritt in dieser Anleitung wurde am oben genannten Datum mit den Tools von {brand} geprüft. Etwas ist veraltet?',
+    reportIssue: 'Sag uns Bescheid',
   },
   zh: {
     title: 'PDF 指南与技巧',
@@ -117,6 +141,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: '打开工具',
     moreInEnglish: '更多英文指南',
     noPosts: '暂无文章。',
+    byline: '{brand} 团队',
+    testedNote: '本指南中的每个步骤都已在上方所示日期使用 {brand} 工具验证过。发现内容过时？',
+    reportIssue: '告诉我们',
   },
   'zh-TW': {
     title: 'PDF 指南與技巧',
@@ -130,6 +157,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: '開啟工具',
     moreInEnglish: '更多英文指南',
     noPosts: '目前沒有文章。',
+    byline: '{brand} 團隊',
+    testedNote: '本指南中的每個步驟都已在上方所示日期使用 {brand} 工具驗證過。發現內容過時？',
+    reportIssue: '告訴我們',
   },
   pt: {
     title: 'Guias e dicas de PDF',
@@ -143,6 +173,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'Abrir ferramenta',
     moreInEnglish: 'Mais guias em inglês',
     noPosts: 'Ainda não há artigos.',
+    byline: 'Pela equipe {brand}',
+    testedNote: 'Cada passo deste guia foi verificado com as ferramentas do {brand} na data indicada acima. Encontrou algo desatualizado?',
+    reportIssue: 'Avise-nos',
   },
   ar: {
     title: 'أدلة ونصائح PDF',
@@ -156,6 +189,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'افتح الأداة',
     moreInEnglish: 'المزيد من الأدلة بالإنجليزية',
     noPosts: 'لا توجد مقالات بعد.',
+    byline: 'بواسطة فريق {brand}',
+    testedNote: 'تم التحقق من كل خطوة في هذا الدليل باستخدام أدوات {brand} في التاريخ الموضح أعلاه. هل وجدت شيئًا قديمًا؟',
+    reportIssue: 'أخبرنا',
   },
   he: {
     title: 'מדריכים וטיפים ל-PDF',
@@ -169,6 +205,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'פתיחת הכלי',
     moreInEnglish: 'מדריכים נוספים באנגלית',
     noPosts: 'אין עדיין מאמרים.',
+    byline: 'מאת צוות {brand}',
+    testedNote: 'כל שלב במדריך זה נבדק עם הכלים של {brand} בתאריך המופיע למעלה. מצאתם משהו לא עדכני?',
+    reportIssue: 'ספרו לנו',
   },
   it: {
     title: 'Guide e consigli sui PDF',
@@ -182,6 +221,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'Apri lo strumento',
     moreInEnglish: 'Altre guide in inglese',
     noPosts: 'Ancora nessun articolo.',
+    byline: 'A cura del team {brand}',
+    testedNote: 'Ogni passaggio di questa guida è stato verificato con gli strumenti di {brand} alla data indicata sopra. Hai trovato qualcosa di non aggiornato?',
+    reportIssue: 'Faccelo sapere',
   },
   id: {
     title: 'Panduan & Tips PDF',
@@ -195,6 +237,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'Buka alat',
     moreInEnglish: 'Panduan lain dalam bahasa Inggris',
     noPosts: 'Belum ada artikel.',
+    byline: 'Oleh tim {brand}',
+    testedNote: 'Setiap langkah dalam panduan ini telah diperiksa dengan alat {brand} pada tanggal di atas. Menemukan sesuatu yang sudah usang?',
+    reportIssue: 'Beri tahu kami',
   },
   vi: {
     title: 'Hướng dẫn & mẹo PDF',
@@ -208,6 +253,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'Mở công cụ',
     moreInEnglish: 'Thêm hướng dẫn bằng tiếng Anh',
     noPosts: 'Chưa có bài viết.',
+    byline: 'Bởi đội ngũ {brand}',
+    testedNote: 'Mọi bước trong hướng dẫn này đã được kiểm tra bằng các công cụ của {brand} vào ngày ghi ở trên. Thấy nội dung đã lỗi thời?',
+    reportIssue: 'Hãy cho chúng tôi biết',
   },
   ro: {
     title: 'Ghiduri și sfaturi PDF',
@@ -221,6 +269,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'Deschide instrumentul',
     moreInEnglish: 'Mai multe ghiduri în engleză',
     noPosts: 'Încă nu există articole.',
+    byline: 'De echipa {brand}',
+    testedNote: 'Fiecare pas din acest ghid a fost verificat cu instrumentele {brand} la data de mai sus. Ai găsit ceva învechit?',
+    reportIssue: 'Spune-ne',
   },
   pl: {
     title: 'Poradniki i wskazówki PDF',
@@ -234,6 +285,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'Otwórz narzędzie',
     moreInEnglish: 'Więcej poradników po angielsku',
     noPosts: 'Brak artykułów.',
+    byline: 'Zespół {brand}',
+    testedNote: 'Każdy krok w tym poradniku został sprawdzony w narzędziach {brand} w dniu podanym powyżej. Coś jest nieaktualne?',
+    reportIssue: 'Daj nam znać',
   },
   cs: {
     title: 'Návody a tipy pro PDF',
@@ -247,6 +301,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'Otevřít nástroj',
     moreInEnglish: 'Další návody v angličtině',
     noPosts: 'Zatím žádné články.',
+    byline: 'Tým {brand}',
+    testedNote: 'Každý krok v tomto návodu jsme ověřili v nástrojích {brand} k datu uvedenému výše. Narazili jste na něco zastaralého?',
+    reportIssue: 'Dejte nám vědět',
   },
   hi: {
     title: 'PDF गाइड और टिप्स',
@@ -260,6 +317,9 @@ export const BLOG_STRINGS: Record<Locale, BlogStrings> = {
     openTool: 'टूल खोलें',
     moreInEnglish: 'अंग्रेज़ी में और गाइड',
     noPosts: 'अभी कोई लेख नहीं है।',
+    byline: '{brand} टीम द्वारा',
+    testedNote: 'इस गाइड के हर चरण को ऊपर दी गई तारीख पर {brand} के टूल्स से जाँचा गया है। कुछ पुराना लगा?',
+    reportIssue: 'हमें बताएँ',
   },
 };
 

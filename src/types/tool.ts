@@ -133,6 +133,8 @@ export interface FAQ {
  */
 export interface ToolContent {
   title: string;
+  /** Longer, descriptive title for the page <title> and heading; title is used where space is short */
+  seoTitle?: string;
   metaDescription: string;
   keywords: string[];
   description: string;

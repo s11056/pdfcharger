@@ -2,6 +2,7 @@
 title: Best Free PDF Form Filler and Creator of 2027
 description: Fill in PDF forms without printing, or turn any PDF into a fillable form, for free in 2027. Text fields, checkboxes, dropdowns and signatures, no upload.
 date: 2026-11-18
+updated: 2026-11-30
 tools: [form-filler, form-creator, sign-pdf, flatten-pdf]
 ---
 
@@ -68,6 +69,36 @@ For forms that show, hide or calculate things based on what's entered, the [Form
 - **Very complex dynamic forms**, such as some government forms built with older form technology, may not behave exactly as in the software they were designed for. Check the result before submitting it.
 - **Form logic depends on the reader.** Desktop PDF readers generally support it; many mobile viewers don't.
 - **Scanned forms have no fields.** Use the Form Creator to add them, or type on top with Edit PDF.
+
+## Choosing the right field for each question
+
+When you create a form, picking the right field type makes it much easier to fill in and to process afterwards. [Form Creator](/en/tools/form-creator/) offers four:
+
+- **Text field.** For names, addresses and free answers. Turn on "multiline" for comments or longer answers, and size the box to roughly the length you expect.
+- **Checkbox.** For yes/no questions and "tick all that apply" lists. Use one checkbox per option.
+- **Radio buttons.** For "choose one" questions, such as a preferred contact method. Only one option in a group can be selected.
+- **Dropdown.** For long lists of fixed choices, such as countries or departments, where radio buttons would take up too much space.
+
+Give every field a clear, unique **name**. Names don't show on the page, but they're what you'll see if the answers are ever exported or processed, and duplicate names can make two fields fill in together.
+
+## Testing your form before sending it
+
+Before you send a form to anyone, fill it in yourself:
+
+1. Open the new form in [Form Filler](/en/tools/form-filler/) and complete every field.
+2. Check that long answers fit, and that dropdowns contain every option.
+3. Press Tab to move between fields and make sure the order makes sense.
+4. Open the same file in a different PDF reader, such as your phone's, to check it works there too.
+
+## Frequently asked questions
+
+**Can people fill in my form on a phone?** Yes. Most mobile PDF readers support standard form fields. Keep fields large enough to tap easily.
+
+**Can I collect the answers automatically?** A PDF form doesn't send answers anywhere by itself; people save the filled form and send it back to you. For many small organisations that's simpler than an online survey, and the completed form is a tidy record.
+
+**Can I edit a form I already made?** Yes. Open it again in Form Creator to move, resize, add or delete fields.
+
+**Why does a filled form look empty in some apps?** Some viewers and upload systems ignore form fields. [Flatten PDF](/en/tools/flatten-pdf/) makes the answers part of the page so they always show.
 
 ## The short version
 

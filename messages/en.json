@@ -1090,72 +1090,72 @@
   },
   "aboutPage": {
     "title": "About {brand}",
-    "description": "{brand} is a free, privacy-focused PDF toolkit that runs entirely in your browser. With {count}+ professional tools, you can edit, convert, merge, split, and secure your PDF files without ever uploading them to a server.",
+    "description": "{brand} is a free set of {count}+ PDF tools that do their work inside your web browser. Merge, compress, convert, sign and redact PDFs without sending them to anyone's server, ours included.",
     "mission": {
       "title": "Our Mission",
-      "p1": "We believe that everyone should have access to powerful PDF tools without compromising their privacy or paying expensive subscription fees. That's why we created {brand} – a comprehensive PDF toolkit that puts your privacy first.",
-      "p2": "Unlike traditional PDF services that require you to upload your files to remote servers, {brand} processes everything locally in your browser. Your sensitive documents never leave your device, giving you complete control over your data.",
-      "p3": "Whether you're a student, professional, or casual user, {brand} provides all the tools you need to work with PDFs efficiently and securely."
+      "p1": "{brand} started with a simple frustration. The documents people most often need to convert, shrink or sign are the most personal ones: ID scans, bank statements, payslips, medical letters, contracts. Yet most free PDF websites only work by uploading those files to a server you know nothing about.",
+      "p2": "Modern browsers are powerful enough to do this work themselves. {brand} uses WebAssembly versions of established open-source PDF engines, so compressing, merging, converting Office files, OCR and redaction all run on your own computer or phone. Your file is read from your device, processed in the page, and saved straight back to your device.",
+      "p3": "{brand} is built on the open-source PDFCraft project and is itself open source under the AGPL-3.0 licence, so anyone can read the code and check that files really stay local. On top of that foundation we've added our own tools, such as compressing to an exact file size, an in-page editor, and practical guides on the blog that explain how to handle documents safely. The site is supported by advertising, which is how it stays free without accounts or usage limits."
     },
     "values": {
       "title": "Our Values",
       "privacy": {
         "title": "Privacy First",
-        "description": "Your files never leave your device. All processing happens locally in your browser, ensuring complete privacy and security."
+        "description": "Your files are processed in your browser and never uploaded. That's how the tools are built, not a setting you have to find."
       },
       "fast": {
         "title": "Fast & Efficient",
-        "description": "Powered by modern web technologies, PDFCharger delivers lightning-fast PDF processing without the need for uploads or downloads."
+        "description": "With no upload and no server queue, large files start processing straight away. Heavier engines download once and are then cached."
       },
       "accessible": {
         "title": "Accessible Everywhere",
-        "description": "Available in 9 languages and works on any device with a modern browser. No installation required."
+        "description": "Works in any modern browser on Windows, Mac, Linux, Android and iPhone, with the interface available in 18 languages. Nothing to install."
       },
       "free": {
         "title": "Free Forever",
-        "description": "PDFCharger is completely free to use with no hidden costs, no registration required, and no limits on usage."
+        "description": "No account, no watermark on your files, no daily limits and no paid tier hiding the useful features."
       },
       "openSource": {
         "title": "Open Source",
-        "description": "Built with transparency in mind. Our code is open source, allowing anyone to verify our privacy claims."
+        "description": "The full source code is public on GitHub under the AGPL-3.0 licence, so our privacy claims can be checked rather than taken on trust."
       },
       "community": {
-        "title": "Community Driven",
-        "description": "Developed with feedback from users around the world. We continuously improve based on your needs."
+        "title": "Maintained and Improving",
+        "description": "Tools are tested on real documents and fixed when they break. Bug reports and suggestions through the contact page or GitHub go straight into that work."
       }
     },
     "technology": {
       "title": "Built with Modern Technology",
-      "description": "{brand} is built using cutting-edge web technologies to ensure the best possible experience:",
+      "description": "Under the hood, {brand} combines a handful of well-tested open-source technologies:",
       "list": {
-        "nextjs": "<strong1>Next.js</strong1> - For fast, SEO-friendly page rendering",
-        "wasm": "<strong1>WebAssembly</strong1> - For near-native PDF processing performance",
-        "workers": "<strong1>Web Workers</strong1> - For non-blocking background processing",
-        "pdflib": "<strong1>pdf-lib & PDF.js</strong1> - Industry-standard PDF manipulation libraries",
-        "indexeddb": "<strong1>IndexedDB</strong1> - For secure local storage of your work"
+        "nextjs": "<strong1>WebAssembly builds of qpdf, PyMuPDF and LibreOffice</strong1>, which do the heavy lifting for compression, conversion and repair",
+        "wasm": "<strong1>pdf-lib and PDF.js</strong1>, for editing pages and rendering previews",
+        "workers": "<strong1>Tesseract</strong1>, for OCR in more than a dozen languages",
+        "pdflib": "<strong1>Web Workers</strong1>, so long jobs run in the background without freezing the page",
+        "indexeddb": "<strong1>Your browser's own storage</strong1>, for things like saved signatures and favourite tools, which stay on your device"
       },
-      "summary": "This combination of technologies allows us to provide professional-grade PDF tools that run entirely in your browser, without any server-side processing."
+      "summary": "Our web server only delivers the pages and these engines. It never receives the documents you work on."
     },
     "cta": {
       "title": "Ready to Get Started?",
-      "description": "Explore our {count}+ PDF tools and see what {brand} can do for you.",
+      "description": "Pick any of the {count}+ tools and try it on a real document. {brand} has nothing to sign up for.",
       "button": "Browse All Tools"
     }
   },
   "contactPage": {
     "hero": {
       "title": "Contact Us",
-      "description": "Have a question, suggestion, or found a bug? We'd love to hear from you."
+      "description": "Found a bug, hit a file that won't convert, or have an idea for a tool? Tell us."
     },
     "methods": {
       "email": {
         "title": "Email",
-        "description": "Send us an email and we'll respond within 24-48 hours.",
-        "action": "contact@pdfcharger.com"
+        "description": "Questions, bug reports and suggestions are all welcome. We read every message and usually reply within a few days.",
+        "action": "help@pdfcharger.com"
       },
       "github": {
         "title": "GitHub",
-        "description": "Report bugs, request features, or contribute to the project.",
+        "description": "Report a bug with steps to reproduce it, or read the source code behind the site.",
         "action": "View on GitHub"
       },
       "twitter": {
@@ -1165,12 +1165,12 @@
       }
     },
     "form": {
-      "title": "Send us a Message",
-      "description": "Fill out the form below and we'll get back to you as soon as possible.",
+      "title": "Write to Us",
+      "description": "Fill this in and press the button: your email app opens with the message ready to send to help@pdfcharger.com. If a file fails, say which tool you used and what happened, but please don't attach confidential documents.",
       "success": {
-        "title": "Message Sent!",
-        "description": "Thank you for reaching out. We'll get back to you within 24-48 hours.",
-        "button": "Send Another Message"
+        "title": "Your Email App Should Open",
+        "description": "Your message is ready in your email app; press send there. If nothing opened, email help@pdfcharger.com directly.",
+        "button": "Write Another Message"
       },
       "fields": {
         "name": {
@@ -1199,8 +1199,8 @@
       },
       "error": "Something went wrong. Please try again or contact us directly via email.",
       "submit": {
-        "loading": "Sending...",
-        "default": "Send Message"
+        "loading": "Opening...",
+        "default": "Open in Email App"
       }
     },
     "faq": {

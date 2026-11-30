@@ -10,6 +10,7 @@ import { generateBlogMetadata, generateBlogPostingSchema, generateBreadcrumbSche
 import { getAllPosts, getBlogLocales, getPostBySlug, getPostLocales } from '@/lib/blog/posts';
 import { getBlogStrings } from '@/lib/blog/i18n';
 import { getToolById } from '@/config/tools';
+import { siteConfig } from '@/config/site';
 import { getToolContent } from '@/config/tool-content';
 import type { Locale } from '@/lib/i18n/config';
 import { formatPostDate } from '../format';
@@ -86,6 +87,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
               {post.title}
             </h1>
             <p className="text-sm text-[hsl(var(--color-muted-foreground))]">
+              <Link href={`/${locale}/about/`} className="font-semibold hover:underline">
+                {strings.byline.replace('{brand}', siteConfig.name)}
+              </Link>
+              {' · '}
               <time dateTime={post.date}>{formatPostDate(post.date, locale)}</time>
               {post.updated && (
                 <>
@@ -98,6 +103,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
           </header>
 
           <div className="pc-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+
+          <p className="mt-10 border-t border-[hsl(var(--color-border))] pt-6 text-sm text-[hsl(var(--color-muted-foreground))]">
+            {strings.testedNote.replace('{brand}', siteConfig.name)}{' '}
+            <Link href={`/${locale}/contact/`} className="font-semibold text-[hsl(var(--color-primary))] hover:underline">
+              {strings.reportIssue}
+            </Link>
+          </p>
 
           {tools.length > 0 && (
             <aside className="mt-14 rounded-3xl border border-[hsl(var(--color-border))] bg-[hsl(var(--color-surface))] p-6 md:p-8">

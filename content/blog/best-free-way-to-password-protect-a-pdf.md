@@ -2,6 +2,7 @@
 title: Best Free Way to Password-Protect a PDF of 2027
 description: How to add a password to a PDF for free in 2027 with 256-bit AES encryption, control printing and copying, and share it safely without uploading it.
 date: 2026-11-18
+updated: 2026-11-30
 tools: [encrypt-pdf, change-permissions, decrypt-pdf, redact-pdf]
 ---
 
@@ -72,6 +73,35 @@ The most common mistake is sending the password in the same email as the PDF. An
 
 - **Change only the permissions** with [Change Permissions](/en/tools/change-permissions/).
 - **Remove the password** from your own file with [Decrypt PDF](/en/tools/decrypt-pdf/). You'll need to know the password; this is for files you're entitled to open.
+
+## Protecting documents you send regularly
+
+If you email the same kind of document often, such as payslips to staff, invoices to clients or reports to a board, a little routine helps:
+
+- **Agree a password rule in advance** with the recipient, for example the last four digits of an account number plus their date of birth. Then you never have to send the password at all. That's why many bank statements arrive this way.
+- **Use the owner password and permissions** for documents that people should read but not change, such as signed contracts. Leave the user password empty so they open normally, and block editing.
+- **Keep an unprotected original** in a secure place. If you need to make changes later, it's simpler than removing the protection.
+
+## Frequently asked questions
+
+**Does the recipient need special software?** No. Any normal PDF reader, on a computer or phone, will ask for the password and open the file.
+
+**Can someone still take a screenshot?** Yes. Once a document is open on someone's screen, nothing can stop them photographing or screenshotting it. A password controls who can open the file, not what they do after reading it.
+
+**What happens if I forget the password?** You'll be locked out like everyone else. Strong PDF encryption has no back door, and no honest tool can recover a forgotten password. Store it in a password manager, or keep an unprotected copy somewhere safe.
+
+**Is "restrict printing" reliable?** Permission settings are respected by mainstream readers, but they rely on the reader software playing by the rules. Treat them as a clear instruction rather than a lock. If a document must not be read by the wrong person, use an open password.
+
+**Can I protect a PDF on my phone?** Yes. [Encrypt PDF](/en/tools/encrypt-pdf/) works in mobile browsers, and the encryption still happens on your phone, not on a server.
+
+**Does encryption make the file bigger?** Barely. Encryption scrambles the content without adding much to it, so the size stays almost the same.
+
+## A quick checklist before you send
+
+1. Is anything in the document that shouldn't be there at all? Redact it rather than relying on the password.
+2. Is the password long enough, and not something guessable from the document itself?
+3. Are you sending the password separately from the file?
+4. Did you test opening the protected copy yourself?
 
 ## The short version
 

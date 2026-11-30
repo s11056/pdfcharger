@@ -17,6 +17,7 @@ import {
   getCanonicalUrl,
   getAlternateUrls,
 } from '@/lib/seo/metadata';
+import { INDEXED_LOCALES } from '@/config/indexing';
 import {
   generateSoftwareApplicationSchema,
   generateFAQPageSchema,
@@ -156,8 +157,8 @@ describe('SEO Property Tests', () => {
             expect(metadata.alternates?.languages).toBeDefined();
             const languages = metadata.alternates?.languages as Record<string, string>;
             
-            // All locales should be present
-            for (const loc of locales) {
+            // Every indexed locale should be present
+            for (const loc of INDEXED_LOCALES) {
               expect(languages[loc]).toBeTruthy();
               expect(languages[loc]).toContain(loc);
             }

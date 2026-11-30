@@ -1,18 +1,25 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Shield, Lock, Eye, Server, Trash2, Cookie, Globe, Mail } from 'lucide-react';
+import { Shield, Lock, Eye, Server, Trash2 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Card } from '@/components/ui/Card';
 import { type Locale } from '@/lib/i18n/config';
+import { siteConfig } from '@/config/site';
 
 interface PrivacyPageClientProps {
   locale: Locale;
 }
 
+const h2 = 'text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4';
+const para = 'text-[hsl(var(--color-muted-foreground))] mb-4';
+const list = 'list-disc pl-6 space-y-2 text-[hsl(var(--color-muted-foreground))] mb-4';
+const link = 'text-[hsl(var(--color-primary))] font-medium underline';
+
 export default function PrivacyPageClient({ locale }: PrivacyPageClientProps) {
   const t = useTranslations();
+  const brand = t('common.brand');
 
   const privacyHighlights = [
     {
@@ -27,13 +34,13 @@ export default function PrivacyPageClient({ locale }: PrivacyPageClientProps) {
     },
     {
       icon: Trash2,
-      title: 'Automatic Cleanup',
-      description: 'All file data is automatically cleared when you close the browser tab or navigate away.',
+      title: 'Nothing Kept',
+      description: 'File data is released when you close the tab. We have no copy to lose, leak or hand over.',
     },
     {
       icon: Eye,
-      title: 'No Tracking',
-      description: 'We don\'t track your file contents or personal information. Your documents remain private.',
+      title: 'Clear About Ads',
+      description: 'The site is funded by Google ads. Section 5 explains the cookies they use and how to opt out.',
     },
   ];
 
@@ -89,143 +96,122 @@ export default function PrivacyPageClient({ locale }: PrivacyPageClientProps) {
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto prose prose-lg">
               <p className="text-sm text-[hsl(var(--color-muted-foreground))] mb-8">
-                Last updated: December 2024
+                Last updated: 30 November 2026
               </p>
 
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                1. Introduction
-              </h2>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                {t('common.brand')} (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting your privacy. 
-                This Privacy Policy explains how we handle your information when you use our PDF tools.
+              <h2 className={h2}>1. Who we are</h2>
+              <p className={para}>
+                {brand} (&quot;we&quot;, &quot;us&quot;) runs the website at pdfcharger.com, a collection of free PDF
+                tools. This policy explains what happens to your documents and what information is collected
+                when you visit. Questions about it can be sent to{' '}
+                <a className={link} href={siteConfig.links.email}>help@pdfcharger.com</a>.
               </p>
 
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                2. How Our Service Works
-              </h2>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                {t('common.brand')} is a client-side application. This means:
+              <h2 className={h2}>2. Your documents</h2>
+              <p className={para}>
+                <strong>We never receive the files you work on.</strong> Every tool runs inside your browser:
+                your file is read from your device, processed by code running in the page, and the result is
+                saved back to your device. Your documents are not uploaded to our servers or to anyone else&apos;s.
               </p>
-              <ul className="list-disc pl-6 space-y-2 text-[hsl(var(--color-muted-foreground))] mb-4">
-                <li>All PDF processing happens directly in your web browser</li>
-                <li>Your files are never uploaded to our servers or any third-party servers</li>
-                <li>We cannot see, access, or store your documents</li>
-                <li>Your files remain on your device at all times</li>
+              <ul className={list}>
+                <li>We cannot see, store or recover your documents, so we cannot get them back for you either.</li>
+                <li>File data lives in your browser&apos;s memory while you work and is released when you close the tab.</li>
+                <li>
+                  You can check this yourself: open your browser&apos;s developer tools, watch the Network tab while a
+                  tool runs, and you will see no upload. The source code is also{' '}
+                  <a className={link} href={siteConfig.links.github} target="_blank" rel="noopener noreferrer">public on GitHub</a>.
+                </li>
               </ul>
-
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                3. Information We Collect
-              </h2>
-              <h3 className="text-xl font-semibold text-[hsl(var(--color-foreground))] mt-6 mb-3">
-                3.1 Your Files
-              </h3>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                <strong>We do not collect your files.</strong> When you use our PDF tools, your files 
-                are processed entirely within your browser. They are never transmitted to our servers.
+              <p className={para}>
+                Some tools need extra components the first time you use them, such as the Office conversion
+                engine, OCR language data or fonts. Your browser downloads these from our site or from public
+                content delivery networks. Those requests contain the name of the component, never your document.
+              </p>
+              <p className={para}>
+                One exception is something you choose yourself: the Digital Signature tool can connect to a
+                remote signing server that <em>you</em> enter. If you use that option, the data needed for signing
+                is sent to that server, under its own terms.
               </p>
 
-              <h3 className="text-xl font-semibold text-[hsl(var(--color-foreground))] mt-6 mb-3">
-                3.2 Usage Data
-              </h3>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                We may collect anonymous usage statistics to improve our service, such as:
+              <h2 className={h2}>3. Information stored on your device</h2>
+              <p className={para}>
+                To make the tools more convenient, {brand} saves a few things in your browser&apos;s local storage
+                and IndexedDB. They stay on your device and are never sent to us:
               </p>
-              <ul className="list-disc pl-6 space-y-2 text-[hsl(var(--color-muted-foreground))] mb-4">
-                <li>Which tools are most popular</li>
-                <li>General geographic region (country level)</li>
-                <li>Browser type and version</li>
-                <li>Device type (desktop, mobile, tablet)</li>
+              <ul className={list}>
+                <li>your language and light/dark theme preference;</li>
+                <li>favourite tools and recently used tools;</li>
+                <li>signatures you choose to save in the Sign PDF signature library;</li>
+                <li>saved workflows and work-in-progress projects in PDF Studio.</li>
               </ul>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                This data is aggregated and anonymized. It cannot be used to identify you personally.
+              <p className={para}>
+                You can remove all of this at any time by clearing this site&apos;s data in your browser settings.
               </p>
 
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                4. Local Storage
-              </h2>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                {t('common.brand')} may use your browser&apos;s local storage to:
+              <h2 className={h2}>4. Website hosting and server logs</h2>
+              <p className={para}>
+                The site is served through Cloudflare. Like any web host, Cloudflare processes technical
+                information needed to deliver pages and protect the site from abuse, such as your IP address,
+                browser type and the pages requested. We use this only in aggregate (for example, to see which
+                pages are visited) and do not combine it with any other information about you.
               </p>
-              <ul className="list-disc pl-6 space-y-2 text-[hsl(var(--color-muted-foreground))] mb-4">
-                <li>Remember your language preference</li>
-                <li>Store your recent tool history</li>
-                <li>Save work-in-progress for interrupted sessions</li>
+
+              <h2 className={h2}>5. Advertising and cookies</h2>
+              <p className={para}>
+                {brand} is free because it shows advertising. We use <strong>Google AdSense</strong> to display ads.
+                Google and its partners act as third-party vendors and use cookies and similar technologies to
+                serve ads based on your previous visits to this and other websites.
+              </p>
+              <ul className={list}>
+                <li>
+                  Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on
+                  your visits to this site and/or other sites on the internet.
+                </li>
+                <li>
+                  You can opt out of personalised advertising in{' '}
+                  <a className={link} href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>,
+                  or opt out of some third-party vendors&apos; cookies at{' '}
+                  <a className={link} href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.
+                </li>
+                <li>
+                  Read how Google uses information from sites that use its services at{' '}
+                  <a className={link} href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>.
+                </li>
+                <li>
+                  Visitors in the European Economic Area, the UK and Switzerland are asked for consent through a
+                  consent message before personalised ads or advertising cookies are used.
+                </li>
               </ul>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                This data is stored only on your device and is not transmitted to us.
+              <p className={para}>
+                Advertisers never have access to the documents you process, because those documents never leave
+                your device.
               </p>
 
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                5. Cookies
-              </h2>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                We use minimal cookies for essential functionality:
-              </p>
-              <ul className="list-disc pl-6 space-y-2 text-[hsl(var(--color-muted-foreground))] mb-4">
-                <li><strong>Essential cookies:</strong> Required for the website to function properly</li>
-                <li><strong>Preference cookies:</strong> Remember your settings like language preference</li>
-              </ul>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                We do not use tracking cookies or advertising cookies.
+              <h2 className={h2}>6. Your choices and rights</h2>
+              <p className={para}>
+                We don&apos;t ask you to create an account and we don&apos;t hold a profile about you. You can block or
+                delete cookies in your browser, clear this site&apos;s stored data, and opt out of personalised ads as
+                described above. Depending on where you live (for example under the GDPR or the CCPA) you may have
+                rights to access or delete personal data; for data held by Google in connection with ads,
+                Google&apos;s own privacy tools are the place to exercise them. For anything else, email us.
               </p>
 
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                6. Third-Party Services
-              </h2>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                {t('common.brand')} does not share your data with third parties. We do not use:
-              </p>
-              <ul className="list-disc pl-6 space-y-2 text-[hsl(var(--color-muted-foreground))] mb-4">
-                <li>Third-party analytics that track individual users</li>
-                <li>Advertising networks</li>
-                <li>Social media tracking pixels</li>
-                <li>External file processing services</li>
-              </ul>
-
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                7. Data Security
-              </h2>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                Since your files never leave your device, they are protected by your own device&apos;s 
-                security measures. We recommend:
-              </p>
-              <ul className="list-disc pl-6 space-y-2 text-[hsl(var(--color-muted-foreground))] mb-4">
-                <li>Using an up-to-date browser</li>
-                <li>Keeping your operating system updated</li>
-                <li>Using secure networks when handling sensitive documents</li>
-              </ul>
-
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                8. Your Rights
-              </h2>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                Since we don&apos;t collect personal data, there is no personal data to access, correct, 
-                or delete. You can clear your browser&apos;s local storage at any time to remove any 
-                preferences stored by {t('common.brand')}.
+              <h2 className={h2}>7. Emails you send us</h2>
+              <p className={para}>
+                If you contact us, we receive your email address and message and use them only to reply. We keep
+                the correspondence only as long as needed to deal with your question and don&apos;t add you to any
+                mailing list. Please don&apos;t send confidential documents by email.
               </p>
 
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                9. Children&apos;s Privacy
-              </h2>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                {t('common.brand')} is not directed at children under 13. We do not knowingly collect 
-                any information from children.
+              <h2 className={h2}>8. Children</h2>
+              <p className={para}>
+                {brand} is a general-audience tool and is not directed at children under 13. We do not knowingly
+                collect personal information from children.
               </p>
 
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                10. Changes to This Policy
-              </h2>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                We may update this Privacy Policy from time to time. We will notify you of any changes 
-                by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date.
-              </p>
-
-              <h2 className="text-2xl font-bold text-[hsl(var(--color-foreground))] mt-8 mb-4">
-                11. Contact Us
-              </h2>
-              <p className="text-[hsl(var(--color-muted-foreground))] mb-4">
-                If you have any questions about this Privacy Policy, please contact us through our 
-                contact page.
+              <h2 className={h2}>9. Changes to this policy</h2>
+              <p className={para}>
+                If we change how the site handles information, we will update this page and the date at the top.
               </p>
             </div>
           </div>

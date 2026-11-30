@@ -2,6 +2,7 @@
 title: Best Free Way to Sign a PDF of 2027 (No Account Needed)
 description: Sign a PDF for free in 2027 without printing, scanning or creating an account. Draw, type or upload your signature, all inside your browser.
 date: 2026-11-18
+updated: 2026-11-30
 tools: [sign-pdf, form-filler, flatten-pdf, encrypt-pdf]
 ---
 
@@ -65,6 +66,36 @@ If someone sends you a PDF with a certificate-based signature, you can check it 
 - **Using paper?** Sign with a dark pen on plain white paper, in good light, and photograph it straight on.
 - **Match the line.** Resize the signature so it sits on the signature line rather than floating above it.
 - **Keep an unsigned copy** of the original, in case you need to sign again.
+
+## Signing on a phone
+
+More and more documents arrive by email and get signed on a phone. The process is the same as on a computer, with a couple of tips:
+
+- **Draw with your finger**, slowly, using the full width of the signing box. A bigger signature drawn once can be shrunk neatly; a tiny scribble can't be enlarged well.
+- **Turn the phone sideways** to get more room to draw.
+- **Zoom in on the page** before placing the signature so you can line it up with the signature line precisely.
+- Once you've saved a signature in the library, you can reuse it next time without redrawing.
+
+## Documents that need initials on every page
+
+Contracts and leases often ask for initials at the bottom of every page and a full signature at the end. Create two items in your signature library, your initials and your full signature, then work through the document page by page. Place the initials in the same corner on each page for a tidy result.
+
+## Sending the signed document back
+
+- **Check every page** once more before sending, including dates and any boxes you had to tick.
+- **Flatten it**, so the signature can't be moved. Ticking "Flatten signature" when saving does this.
+- **Keep the file name clear**, for example `Lease - signed - 2026-11-30.pdf`, so both sides can find it later.
+- **Compress it** with [Compress PDF](/en/tools/compress-pdf/) if the email bounces because the attachment is too large.
+
+## Frequently asked questions
+
+**Is a typed name a real signature?** For many everyday agreements, a typed name in a signature style shows intent to sign and is accepted. Where a handwritten-looking signature is expected, drawing it or uploading a scan of your real one is safer.
+
+**How do I delete a saved signature?** Open the signature library and remove it there. Clearing this site's data in your browser settings also removes every saved signature, since they're only stored in your browser.
+
+**What's the difference between this and a digital signature?** A signature added here is an image of your signature placed on the page. A certificate-based [digital signature](/en/tools/digital-sign-pdf/) mathematically seals the document, so any later change shows up. Some legal and business processes require the latter.
+
+**Can I sign a scanned document?** Yes. A scanned PDF can be signed in exactly the same way as any other.
 
 ## The short version
 

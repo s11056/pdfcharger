@@ -2,6 +2,7 @@
 title: Best Free OCR Tool of 2027 - Make Scanned PDFs Searchable
 description: Turn scanned PDFs and photos into searchable, copyable text for free in 2027. What a good OCR tool should do, and how to run OCR without uploading.
 date: 2026-11-18
+updated: 2026-11-30
 tools: [ocr-pdf, pdf-to-docx, compress-pdf, edit-pdf]
 ---
 
@@ -69,6 +70,35 @@ Many OCR services sell "pages" or credits. PDFCharger's OCR is free, with no acc
 - **Higher accuracy takes longer**, especially on long documents and older phones, because the work happens on your device.
 - **The language files download the first time** you use a language, so the first run is slower.
 - **Complex layouts**, such as newspapers with many columns, may come out in an unexpected reading order in the text export. The searchable PDF keeps everything in place.
+
+## How to check the result
+
+OCR is very good on clean scans, but it's worth a quick check before you rely on it, especially for names and numbers.
+
+1. **Search for a word** you can see on the page. If your PDF reader finds it, the text layer is there and lined up.
+2. **Copy a paragraph** and paste it into a plain text editor. This shows exactly what was recognised, without the page image hiding mistakes.
+3. **Look for the usual confusions**: the digit 0 and the letter O, 1 and l, "rn" read as "m", and full stops lost from abbreviations.
+4. **Check numbers that matter**, such as amounts, dates, account and reference numbers, against the image. A wrong digit is easy to miss and can cause real problems.
+
+If the text is poor, the cause is almost always the scan rather than the OCR. A straighter, sharper, better-lit scan usually fixes it.
+
+## Tables, forms and columns
+
+OCR reads text in the order it appears, so plain paragraphs come out cleanly. Layouts with structure need a little more care:
+
+- **Tables.** The words are recognised, but the column structure isn't always obvious from plain text. After OCR, try [PDF to Excel](/en/tools/pdf-to-excel/) or [Extract Tables](/en/tools/extract-tables/) to get the rows and columns back.
+- **Multi-column pages.** Newspapers and some journals are usually read column by column correctly, but check the plain-text output if order matters.
+- **Forms.** Printed labels are recognised well. Handwritten entries usually aren't, unless they're written very neatly in capitals.
+
+## Frequently asked questions
+
+**How long does OCR take?** It depends on the number of pages, the quality setting and your device. A few pages take moments; a long book takes longer. The first run is slower because the language data has to download.
+
+**Does OCR make the PDF bigger?** Only slightly. The text layer is small compared with the scanned images.
+
+**Can I OCR a photo of a page?** Yes. JPG, PNG and WebP images work. Photos taken straight on, in even light, give the best results.
+
+**Will it work on a PDF that already has text?** It will, but there's no need. If you can already select the text, the PDF doesn't need OCR.
 
 ## The short version
 

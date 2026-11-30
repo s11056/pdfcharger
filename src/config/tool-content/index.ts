@@ -38,6 +38,7 @@ import { toolContentVn } from './vi';
 import { toolContentPl } from './pl';
 import { toolContentCs } from './cs';
 import { toolContentHi } from './hi';
+import { toolContentEnOriginal } from './en-original';
 import { ToolContent } from '@/types/tool';
 import type { Locale } from '@/lib/i18n/config';
 
@@ -52,7 +53,7 @@ export type { Locale } from '@/lib/i18n/config';
  */
 export function getToolContent(locale: Locale, toolId: string): ToolContent | undefined {
   const contentMap: Record<Locale, Record<string, ToolContent>> = {
-    en: toolContentEn,
+    en: { ...toolContentEn, ...toolContentEnOriginal },
     ja: toolContentJa,
     ko: toolContentKo,
     es: toolContentEs,
@@ -78,6 +79,6 @@ export function getToolContent(locale: Locale, toolId: string): ToolContent | un
   }
 
   // Fallback to English
-  return toolContentEn[toolId];
+  return toolContentEnOriginal[toolId] ?? toolContentEn[toolId];
 }
 

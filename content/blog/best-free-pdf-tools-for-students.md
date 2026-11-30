@@ -2,6 +2,7 @@
 title: Best Free PDF Tools for Students of 2027
 description: The free PDF tools every student needs in 2027, from merging assignments and shrinking files for upload portals to OCR for scanned readings. No sign-up.
 date: 2026-11-18
+updated: 2026-11-30
 tools: [merge-pdf, compress-pdf, ocr-pdf, annotation-exporter]
 ---
 
@@ -64,6 +65,30 @@ If you take notes or write reports in Markdown, [Markdown to PDF](/en/tools/mark
 3. Everything merged into one file in the right order.
 4. Under the portal's size limit.
 5. Opened once more to check nothing went missing.
+
+## A week of real student tasks
+
+To make this concrete, here's how the tools fit into an ordinary week.
+
+- **Monday: lecture slides.** The lecturer posts a 60-slide deck. Print it as a handout with four slides per sheet using [N-Up PDF](/en/tools/n-up-pdf/), and you've used 15 sheets instead of 60.
+- **Tuesday: library scans.** You photographed ten pages of a book that can't be borrowed. [Image to PDF](/en/tools/image-to-pdf/) turns them into one file, and [OCR PDF](/en/tools/ocr-pdf/) makes the text searchable so you can find quotes later.
+- **Wednesday: reading for a seminar.** Highlight and comment on a paper in [Edit PDF](/en/tools/edit-pdf/), then pull all your highlights into a list with [Annotation Exporter](/en/tools/annotation-exporter/) for revision notes.
+- **Thursday: group project.** Four people each wrote a section in different formats. [Merge PDF](/en/tools/merge-pdf/) combines Word files and PDFs into one report, with a bookmark for each section.
+- **Friday: submission.** The portal limits uploads to 10 MB and wants a PDF. Compress the final file, check the page numbers, and submit.
+
+## Exam and admission forms
+
+Outside coursework, students deal with a surprising number of strict upload forms: entrance exams, scholarship applications, hostel and university registrations. They usually want each document as a separate PDF under a tight size limit, often 100 KB or 200 KB. Our guide to [compressing a PDF to an exact size](/en/blog/compress-pdf-to-100kb/) walks through it step by step, including how to get a good scan in the first place.
+
+## Frequently asked questions
+
+**Do these tools work on a school or library computer?** Yes. They run in the browser, so there's nothing to install and no administrator permission needed. Remember to download your files and close the tab when you're done on a shared computer.
+
+**Can I use them on a Chromebook?** Yes. Anything with a modern browser works.
+
+**Will my university's plagiarism checker read a PDF made this way?** PDFs made from Word documents, or scans that have been through OCR, contain real text that checkers can read. A scan without OCR is just images, which some checkers reject, so run OCR on scanned submissions.
+
+**Is my coursework kept anywhere?** No. Files are processed in your browser and aren't uploaded, so there's no copy on a server that could be leaked or reused.
 
 ## The short version
 

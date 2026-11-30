@@ -2,6 +2,7 @@
 title: How to Convert PDF Comics to CBZ (and CBZ to PDF) for Free
 description: Turn PDF comics and manga into CBZ files your comic reader understands, with series and issue info built in. Free, in your browser, no uploading.
 date: 2026-11-19
+updated: 2026-11-30
 tools: [pdf-to-cbz, cbz-to-pdf]
 ---
 
@@ -52,6 +53,41 @@ Comic collections are big, and uploading hundreds of megabytes to a conversion w
 - **Convert one volume at a time**, so each CBZ maps to one issue or volume in your library.
 - **Name files consistently**, for example `Series Name 001.cbz`, so they sort in order.
 - **Only convert comics you own.** These tools are for managing your own collection.
+
+## Picking a resolution
+
+Resolution decides how sharp the pages look and how big the CBZ ends up. A rough guide:
+
+- **Phones:** a lower resolution is plenty. The screen is small and you save a lot of storage.
+- **7–8 inch tablets and e-readers:** a medium setting keeps speech balloons crisp without bloating the file.
+- **Large tablets and computer screens:** go higher, especially for detailed art or small lettering.
+
+If you're not sure, convert one issue at two settings and compare them on the device you actually read on. The difference is usually obvious in small text first, so look at a page with lots of dialogue.
+
+## Getting the metadata right
+
+Library apps sort your collection using the details you type in, so a little care saves a lot of tidying later.
+
+- **Series** should be exactly the same for every issue, letter for letter. "Space Patrol" and "Space Patrol (2019)" become two different series.
+- **Issue number** should be just the number. Most apps handle leading zeros, but stick to one style throughout.
+- **Volume** distinguishes relaunches of the same series, or collected editions.
+- **Writer, publisher and genre** are optional, but they let you browse by creator or category.
+
+For manga, setting **right-to-left** reading changes which way the reader turns pages. It doesn't mirror the images; the art stays as it was printed.
+
+## Troubleshooting
+
+**My reader shows the pages but not the series details.** Not every app reads embedded metadata. Check your app's settings for an option to read ComicInfo.xml, or to rescan the library.
+
+**The CBZ is much bigger than the PDF.** PDFs can store line art very efficiently as vector shapes, while CBZ pages are always images. Lower the resolution, switch PNG to JPG, or use greyscale for black-and-white pages.
+
+**The page order is wrong after converting CBZ to PDF.** CBZ pages are ordered by file name. If the archive was made by another tool with names like `1.jpg, 10.jpg, 2.jpg`, they can sort unexpectedly. Rename the images with leading zeros and re-zip, or reorder the pages afterwards with [Organize PDF](/en/tools/organize-pdf/).
+
+**Double-page spreads are split in two.** In a PDF, a spread is often stored as two separate pages, and it stays that way in the CBZ. Most reader apps have a two-page view that shows them side by side again.
+
+## What about CBR files?
+
+CBR is the same idea as CBZ but uses the RAR format instead of ZIP. Many readers open both. If you have a CBR that a device won't open, extracting and re-zipping the images as a CBZ usually fixes it.
 
 ## The short version
 

@@ -2,6 +2,7 @@
 title: What Is Linearization (Fast Web View) and How to Linearize a PDF
 description: A linearized PDF starts showing its first page before the whole file downloads. What Fast Web View is, when it helps, and how to apply it free.
 date: 2026-11-19
+updated: 2026-11-30
 tools: [linearize-pdf, compress-pdf]
 ---
 
@@ -55,6 +56,42 @@ Not by itself; the file can even grow very slightly. If you want a PDF that's bo
 ## How to check whether a PDF is linearized
 
 Many desktop PDF readers show **Fast Web View: Yes/No** in the document properties. You can also simply watch it load: a linearized PDF on a website shows its first page before the download bar finishes.
+
+## What happens when someone opens your PDF
+
+Picture a large product catalogue linked from your website, opened by someone on a phone with a patchy mobile connection.
+
+**Without linearization**, their browser has to download the file before it can draw anything, because the details it needs for page one may be stored near the end. They stare at a blank screen or a progress bar, and many people give up and go back.
+
+**With linearization**, the first part of the file contains everything needed for page one. The cover appears as soon as that part arrives, and the rest of the file keeps downloading in the background while they start reading.
+
+The total download is the same. What changes is how long the visitor waits before seeing something useful, which is the part that decides whether they stay.
+
+## What your web server needs to do
+
+Showing the first page early works with any web server. Jumping straight to page 80 of a large file without downloading pages 1 to 79 needs one more thing: support for **partial downloads** (sometimes called byte-range requests). The viewer asks for just the bytes it needs, and the server sends only those.
+
+Most modern web hosts and content delivery networks support this out of the box. It can break when:
+
+- the PDF is delivered through a script or download page rather than as a plain file link;
+- the server forces a download instead of letting the browser display the file;
+- the file is compressed again on the fly by the server.
+
+If you're unsure, link straight to the `.pdf` file and try opening it on your phone over mobile data.
+
+## The object streams option
+
+[Linearize PDF](/en/tools/linearize-pdf/) has one setting: **use object streams**. Object streams pack many of the small internal pieces of a PDF together, which usually makes the file smaller. It's on by default and is the right choice for almost everyone. Turn it off only if you know your audience uses very old PDF software, from before object streams were introduced.
+
+## Frequently asked questions
+
+**Does linearization change how the PDF looks?** No. Text, images, links and bookmarks stay exactly the same. Only the order of data inside the file changes.
+
+**Will it help with search engines?** Search engines read the whole file either way, so linearization doesn't change how a PDF is indexed. It helps the people who click through from search results, which is what counts.
+
+**Should I linearize PDFs I send by email?** There's no harm, but there's no benefit either. An email attachment is downloaded completely before it opens.
+
+**I edited the file and it's slow again. Why?** Most editing tools rewrite the file in the normal order when they save. Linearize again as the final step after any change.
 
 ## The short version
 
