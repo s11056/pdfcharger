@@ -1112,4 +1112,693 @@ export const toolContentEnOriginal: Record<string, ToolContent> = {
       { question: 'Is this enough to anonymise a document?', answer: 'It clears the properties. Names in the text itself, images or attachments need redacting or sanitizing separately.' },
     ],
   },
+
+  // ==================== BATCH 2 ====================
+  'pdf-multi-tool': {
+    title: 'PDF Multi Tool',
+    seoTitle: 'PDF Multi Tool: Reorder, Rotate, Delete and Combine Pages in One Place',
+    metaDescription: 'Work on the pages of several PDFs at once: drag to reorder, rotate, duplicate, delete or add blank pages, with undo. Free and private, in your browser.',
+    keywords: ['pdf page editor', 'pdf multi tool', 'organize pdf pages', 'rearrange pdf', 'edit pdf pages online', 'pdf page manager'],
+    description: `
+      <p>PDF Multi Tool puts every page of one or more PDFs on a single board so you can fix a document in one pass, instead of running it through five separate tools. Add several files and their pages appear together, ready to be mixed.</p>
+      <h3>What you can do</h3>
+      <ul>
+        <li><strong>Organize</strong>: drag pages into a new order, including moving pages between the files you added.</li>
+        <li><strong>Rotate</strong>: turn single pages left or right, or rotate them all.</li>
+        <li><strong>Delete</strong>: click pages to mark them, then remove them together.</li>
+        <li><strong>Duplicate</strong>: copy a page, for example a form you need twice.</li>
+        <li><strong>Add blank pages</strong>: insert one or more empty pages at any position, useful for double-sided printing or notes.</li>
+      </ul>
+      <p><strong>Undo and redo</strong> work across all of these, so you can experiment. When the board looks right, export a new PDF, or download only the pages you've selected.</p>
+      <h3>When to use a single-purpose tool instead</h3>
+      <p>For one quick job, the dedicated tools are faster: <a href="/en/tools/merge-pdf/">Merge PDF</a> also accepts images and Office files, and <a href="/en/tools/split-pdf/">Split PDF</a> can cut a file into many parts at once. The Multi Tool shines when a document needs several fixes at the same time, such as a scan with pages out of order, some sideways and a few blank.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add PDFs', description: 'Drop one or more PDFs onto the page. You can add more files later.' },
+      { step: 2, title: 'Pick a mode', description: 'Choose Organize, Rotate, Delete, Duplicate or Add Blank from the toolbar.' },
+      { step: 3, title: 'Work on the pages', description: 'Drag, click and rotate. Use undo if you change your mind.' },
+      { step: 4, title: 'Export', description: 'Export the whole document as a new PDF, or download only the selected pages.' },
+    ],
+    useCases: [
+      { title: 'Messy scans', description: 'Reorder, straighten up and remove blank pages from a batch scan in one go.', icon: 'scan' },
+      { title: 'Combining sections', description: 'Take chapters from several PDFs and arrange them into one document.', icon: 'layers' },
+      { title: 'Print preparation', description: 'Add blank pages so chapters start on a right-hand page when printed double-sided.', icon: 'printer' },
+    ],
+    faq: [
+      { question: 'Can I move pages between different PDFs?', answer: 'Yes. Add several files and their pages appear on the same board, so you can drag pages between them.' },
+      { question: 'Can I undo mistakes?', answer: 'Yes. Undo and redo cover reordering, rotation, deletion, duplication and blank pages.' },
+      { question: 'Is quality affected?', answer: 'No. Pages are copied and rearranged, not re-rendered.' },
+    ],
+  },
+
+  'alternate-merge': {
+    title: 'Alternate Merge',
+    seoTitle: 'Alternate Merge: Combine Front and Back Scans into One PDF',
+    metaDescription: 'Interleave the pages of two PDFs, 1-1-2-2-3-3, to rebuild a double-sided document from separate front and back scans. Free and private.',
+    keywords: ['interleave pdf', 'merge odd and even pages', 'combine front and back scans', 'alternate merge pdf', 'collate pdf pages', 'duplex scan pdf'],
+    description: `
+      <p>Many scanners with a document feeder only scan one side of the paper. The usual workaround is to scan all the fronts, flip the stack, and scan all the backs, which leaves you with two PDFs in the wrong order. Alternate Merge zips them back together: page 1 from the first file, page 1 from the second, page 2 from the first, and so on.</p>
+      <h3>The reverse option</h3>
+      <p>When you flip a stack of paper and scan the backs, they come out in reverse order: the back of the last page first. Tick <strong>Reverse second document</strong> and the tool reads the second file backwards, so every back lands behind its front.</p>
+      <h3>Good to know</h3>
+      <ul>
+        <li>You can interleave more than two files; pages are taken from each in the order shown.</li>
+        <li>If one file has more pages than the other, the extra pages are added at the end.</li>
+        <li>Blank backs are common in mixed documents. Remove them afterwards with <a href="/en/tools/remove-blank-pages/">Remove Blank Pages</a>.</li>
+      </ul>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the fronts and backs', description: 'Upload the PDF of front sides first, then the PDF of back sides.' },
+      { step: 2, title: 'Check the order', description: 'Drag the files so the fronts come first.' },
+      { step: 3, title: 'Reverse if needed', description: 'Tick "Reverse second document" if you scanned the backs by flipping the stack.' },
+      { step: 4, title: 'Interleave and download', description: 'Click Interleave PDFs and check a few pages of the result.' },
+    ],
+    useCases: [
+      { title: 'Single-sided scanners', description: 'Rebuild double-sided contracts and forms scanned on a one-sided feeder.', icon: 'scan' },
+      { title: 'Printed handouts', description: 'Recombine a document that was printed and scanned in two passes.', icon: 'printer' },
+      { title: 'Side-by-side translations', description: 'Alternate pages of an original and its translation for easy comparison.', icon: 'globe' },
+    ],
+    faq: [
+      { question: 'My backs are in the wrong order. What do I do?', answer: 'Tick "Reverse second document". Flipping a stack to scan the backs reverses their order.' },
+      { question: 'What if the files have different page counts?', answer: 'Pages are alternated while both files have pages left, then the remaining pages are added at the end.' },
+      { question: 'Can I remove blank backs afterwards?', answer: 'Yes. Run the result through Remove Blank Pages.' },
+    ],
+  },
+
+  'rotate-custom': {
+    title: 'Rotate by Custom Degrees',
+    seoTitle: 'Rotate PDF Pages by Any Angle',
+    metaDescription: 'Rotate PDF pages by a precise angle, not just 90°. Set each page individually or all at once. Free, private, runs in your browser.',
+    keywords: ['rotate pdf custom angle', 'rotate pdf 45 degrees', 'straighten pdf page', 'rotate pdf any angle', 'pdf custom rotation'],
+    description: `
+      <p>Most PDF tools can only turn pages a quarter turn at a time. Rotate by Custom Degrees lets you type an exact angle for each page, or set one angle for the whole document.</p>
+      <p>It's useful when a page needs a deliberate angle, for example a diagram meant to be read diagonally, or when you know exactly how far off a scan is and want to correct it by hand.</p>
+      <h3>Which rotation tool?</h3>
+      <ul>
+        <li><strong>Sideways or upside down</strong>: use <a href="/en/tools/rotate-pdf/">Rotate PDF</a>, which turns pages by 90° or 180° without any quality change.</li>
+        <li><strong>A few degrees crooked</strong>: try <a href="/en/tools/deskew-pdf/">Deskew PDF</a> first. It measures the tilt and corrects it automatically.</li>
+        <li><strong>A specific angle</strong>: that's this tool.</li>
+      </ul>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the file onto the page to see its pages.' },
+      { step: 2, title: 'Set the angle', description: 'Type an angle for individual pages, or use "Set all pages to" and Apply to All.' },
+      { step: 3, title: 'Rotate and download', description: 'Click Rotate PDF and save the result.' },
+    ],
+    useCases: [
+      { title: 'Manual straightening', description: 'Correct a scan by the exact amount it is off when automatic deskewing misjudges it.', icon: 'ruler' },
+      { title: 'Design layouts', description: 'Set a page at a deliberate angle for a poster or presentation.', icon: 'palette' },
+      { title: 'Photographed documents', description: 'Level a page photographed at a slight angle.', icon: 'smartphone' },
+    ],
+    faq: [
+      { question: 'Should I use this or Deskew PDF?', answer: 'For crooked scans, try Deskew PDF first; it detects the angle for you. Use this tool when you want to set the angle yourself.' },
+      { question: 'Can I rotate pages by different amounts?', answer: 'Yes. Each page can have its own angle.' },
+      { question: 'For a simple 90° turn?', answer: 'Use Rotate PDF, which turns pages losslessly.' },
+    ],
+  },
+
+  'deskew-pdf': {
+    title: 'Deskew PDF',
+    seoTitle: 'Deskew PDF: Automatically Straighten Crooked Scans',
+    metaDescription: 'Detect and fix tilted pages in scanned PDFs automatically. Batch up to 10 files and download as ZIP. Free, private, nothing uploaded.',
+    keywords: ['deskew pdf', 'straighten scanned pdf', 'fix crooked scan', 'auto rotate scanned pages', 'skewed pdf fix'],
+    description: `
+      <p>Paper rarely goes through a scanner perfectly straight, and phone scans are often a few degrees off. Deskew PDF measures how tilted each page is and rotates it back to level, so lines of text run straight across the page.</p>
+      <p>Straight pages aren't just neater. <a href="/en/tools/ocr-pdf/">OCR</a> is noticeably more accurate on level text, and straight pages print and compress better too. If you're going to OCR a scan, deskew it first.</p>
+      <h3>Settings</h3>
+      <ul>
+        <li><strong>Detection threshold</strong> controls how small a tilt is corrected. The default works for most scans; raise it to catch subtler skew.</li>
+        <li><strong>Analysis DPI</strong> is the resolution used to measure the angle. Higher is more accurate but slower.</li>
+      </ul>
+      <p>You can process up to ten files at once and download them together as a ZIP.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add scanned PDFs', description: 'Drop up to ten scanned PDFs onto the page.' },
+      { step: 2, title: 'Adjust if needed', description: 'The default threshold and DPI suit most scans.' },
+      { step: 3, title: 'Deskew', description: 'Click Deskew PDFs and wait while each page is measured and straightened.' },
+      { step: 4, title: 'Download', description: 'Save each file or download all as a ZIP.' },
+    ],
+    useCases: [
+      { title: 'Before OCR', description: 'Straighten pages so text recognition is more accurate.', icon: 'search' },
+      { title: 'Archiving paper records', description: 'Make scanned archives look tidy and consistent.', icon: 'archive' },
+      { title: 'Phone scans', description: 'Level pages photographed at a slight angle.', icon: 'smartphone' },
+    ],
+    faq: [
+      { question: 'Does it work on PDFs that were not scanned?', answer: 'Digitally created PDFs are already straight, so there is nothing to correct.' },
+      { question: 'A page was rotated the wrong way. Why?', answer: 'Pages with very little text, or mostly pictures, give the detector less to measure. Fix those with Rotate by Custom Degrees.' },
+      { question: 'Should I deskew before or after OCR?', answer: 'Before. OCR reads straight lines of text more accurately.' },
+    ],
+  },
+
+  'remove-blank-pages': {
+    title: 'Remove Blank Pages',
+    seoTitle: 'Remove Blank Pages from a PDF Automatically',
+    metaDescription: 'Find and delete blank pages in scanned PDFs, even with scanner noise. Review the suggestions, keep or remove any page, then save. Free and private.',
+    keywords: ['remove blank pages pdf', 'delete empty pages pdf', 'blank page remover', 'remove white pages scan'],
+    description: `
+      <p>Double-sided scans of single-sided documents are full of blank backs, and many printed reports have "this page intentionally left blank" pages. Remove Blank Pages finds them so you don't have to click through every page yourself.</p>
+      <h3>How detection works</h3>
+      <p>A scanned "blank" page is rarely perfectly white: it has specks of dust, faint show-through from the other side, or a light grey tone. The tool measures how much information is on each page and marks pages that fall below a threshold. The <strong>sensitivity</strong> slider sets that threshold: higher values treat pages with a little noise as blank too.</p>
+      <h3>You stay in control</h3>
+      <p>Suggested blank pages are greyed out with a red bar. Click any page to override the decision: force-keep a page that looks blank but matters (a mostly empty signature page, for example), or force-delete one the detector kept. Nothing is removed until you apply.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the scanned or printed PDF onto the page.' },
+      { step: 2, title: 'Review suggestions', description: 'Blank pages are marked automatically. Adjust the sensitivity if too many or too few are marked.' },
+      { step: 3, title: 'Override', description: 'Click a page to force keep or force delete it.' },
+      { step: 4, title: 'Apply and download', description: 'Remove the blank pages and save the shorter PDF.' },
+    ],
+    useCases: [
+      { title: 'Duplex scans', description: 'Drop the empty backs from double-sided scanning of one-sided pages.', icon: 'scan' },
+      { title: 'Smaller files', description: 'Remove pages that add size but no content before emailing or uploading.', icon: 'archive' },
+      { title: 'Cleaner printouts', description: 'Stop wasting paper on empty pages in reports and exports.', icon: 'printer' },
+    ],
+    faq: [
+      { question: 'Will it delete a page that only has a signature?', answer: 'It might mark a nearly empty page as blank. Review the marked pages and click any you want to keep.' },
+      { question: 'My scan has grey "blank" pages that are not detected.', answer: 'Raise the sensitivity so pages with light noise or show-through count as blank.' },
+      { question: 'Is the original changed?', answer: 'No. You download a new PDF without the removed pages.' },
+    ],
+  },
+
+  'header-footer': {
+    title: 'Header & Footer',
+    seoTitle: 'Add a Header and Footer to a PDF',
+    metaDescription: 'Add header and footer text to every page of a PDF: a title, company name, confidentiality notice or date. Set size and colour. Free and private.',
+    keywords: ['add header to pdf', 'add footer to pdf', 'pdf header footer', 'add text to top of pdf pages', 'confidential footer pdf'],
+    description: `
+      <p>Add Header and Footer writes a line of text at the top and/or bottom of every page. It's the quick way to label a document consistently without going back to the file it was made from.</p>
+      <h3>Common uses</h3>
+      <ul>
+        <li>A document title or case reference at the top of every page of a bundle.</li>
+        <li>"Confidential", "Draft" or "For internal use only" in the footer.</li>
+        <li>Your business name and contact details on a price list or quote.</li>
+        <li>A submission name or candidate number on every page of coursework.</li>
+      </ul>
+      <p>Choose the font size and colour, and use the preview to check the text fits before saving. The text is added on top of each page; existing content isn't moved, so check pages whose content runs close to the edge.</p>
+      <p>Only need numbers? <a href="/en/tools/page-numbers/">Add Page Numbers</a> has more numbering formats and positions. For a large diagonal label, use <a href="/en/tools/add-watermark/">Add Watermark</a>.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the file onto the page.' },
+      { step: 2, title: 'Write the text', description: 'Type the header text, the footer text, or both.' },
+      { step: 3, title: 'Style it', description: 'Set font size and colour, and check the preview.' },
+      { step: 4, title: 'Apply and download', description: 'Click Add Header & Footer and save the PDF.' },
+    ],
+    useCases: [
+      { title: 'Legal and case bundles', description: 'Put a case reference on every page so loose pages can be matched up.', icon: 'scale' },
+      { title: 'Confidential documents', description: 'Add a confidentiality notice to every page.', icon: 'shield' },
+      { title: 'Coursework', description: 'Add your name or candidate number where the instructions ask for it.', icon: 'graduation-cap' },
+    ],
+    faq: [
+      { question: 'Can I add only a footer?', answer: 'Yes. Leave the header empty.' },
+      { question: 'Will the text cover my content?', answer: 'It is drawn near the top and bottom edges. Check the preview, especially on pages with content close to the edge.' },
+      { question: 'Can I add page numbers too?', answer: 'For flexible numbering formats and positions, use Add Page Numbers.' },
+    ],
+  },
+
+  'add-stamps': {
+    title: 'Add Stamps',
+    seoTitle: 'Add a Stamp to a PDF: Approved, Paid, Your Logo or Seal',
+    metaDescription: 'Place stamp images like APPROVED, PAID or a company seal anywhere on PDF pages. Resize and move them, then save. Free and private, in your browser.',
+    keywords: ['add stamp to pdf', 'pdf stamp', 'approved stamp pdf', 'company seal on pdf', 'paid stamp pdf'],
+    description: `
+      <p>Add Stamps places an image stamp exactly where you want it on a PDF page: "Approved", "Paid", "Received", a company seal, or a logo. Unlike a watermark, which repeats across the page, a stamp is a single mark you position and size by hand, the way you'd use a rubber stamp.</p>
+      <h3>Tips</h3>
+      <ul>
+        <li>A PNG with a transparent background looks most natural, because the page shows through around the stamp.</li>
+        <li>Place the stamp where it doesn't cover important figures or signatures.</li>
+        <li>To stop the stamp being moved or removed later, run the result through <a href="/en/tools/flatten-pdf/">Flatten PDF</a>.</li>
+      </ul>
+      <p>For a stamp on every page, such as "COPY" or "DRAFT", <a href="/en/tools/add-watermark/">Add Watermark</a> is quicker.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the document onto the page and wait for the viewer to load.' },
+      { step: 2, title: 'Choose a stamp image', description: 'Pick the stamp tool and add your stamp image.' },
+      { step: 3, title: 'Place it', description: 'Click where it belongs, then drag to move and resize.' },
+      { step: 4, title: 'Save', description: 'Click Save Stamped PDF.' },
+    ],
+    useCases: [
+      { title: 'Invoices', description: 'Mark invoices as PAID with the date for your records.', icon: 'file-check' },
+      { title: 'Approvals', description: 'Stamp documents as APPROVED or REVIEWED before passing them on.', icon: 'check-circle' },
+      { title: 'Official seals', description: 'Add a company or organisation seal where one is required.', icon: 'award' },
+    ],
+    faq: [
+      { question: 'What image formats can I use?', answer: 'PNG or JPG. A PNG with a transparent background looks best.' },
+      { question: 'Can I add several stamps?', answer: 'Yes, on any pages you like.' },
+      { question: 'Can someone remove the stamp?', answer: 'Flatten the PDF afterwards to merge the stamp into the page so it cannot be moved as a separate object.' },
+    ],
+  },
+
+  'form-creator': {
+    title: 'Form Creator',
+    seoTitle: 'Create a Fillable PDF Form: Add Text Fields, Checkboxes and Dropdowns',
+    metaDescription: 'Turn any PDF into a fillable form. Add text fields, checkboxes, radio buttons and dropdowns, then save. Free, no sign-up, nothing uploaded.',
+    keywords: ['create fillable pdf', 'make pdf fillable', 'pdf form creator', 'add form fields to pdf', 'fillable form maker free'],
+    description: `
+      <p>Form Creator turns a flat PDF (a form you designed in a word processor, or a scanned paper form) into one people can fill in on screen. Click on the page to place fields where the answers should go.</p>
+      <h3>Field types</h3>
+      <ul>
+        <li><strong>Text fields</strong> for names, dates and answers, with a multiline option for longer text.</li>
+        <li><strong>Checkboxes</strong> for yes/no and "tick all that apply".</li>
+        <li><strong>Radio buttons</strong> for a single choice from a group.</li>
+        <li><strong>Dropdowns</strong> for long fixed lists; type the options one per line.</li>
+      </ul>
+      <p>Drag fields to move them, pull the corner to resize, and give each a clear name. You can save your work as a project and come back to it later; projects are stored in your browser.</p>
+      <h3>Before you send it</h3>
+      <p>Test the form in <a href="/en/tools/form-filler/">Form Filler</a> and in another PDF reader. Our guide to <a href="/en/blog/best-free-pdf-form-filler-and-creator/">filling and creating PDF forms</a> has a checklist. For forms that react to answers, see <a href="/en/tools/form-logic-designer/">Form Logic Designer</a>.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the form you designed, or a scanned paper form.' },
+      { step: 2, title: 'Pick a field type', description: 'Choose text field, checkbox, radio or dropdown from the toolbar.' },
+      { step: 3, title: 'Place and size fields', description: 'Click on the page, then drag and resize. Set each field\'s name and options.' },
+      { step: 4, title: 'Create the form', description: 'Click Create Form and download the fillable PDF.' },
+    ],
+    useCases: [
+      { title: 'Client intake', description: 'Send new clients a form they can fill in and return without printing.', icon: 'clipboard' },
+      { title: 'Event registration', description: 'Make a sign-up form with checkboxes for sessions and a dropdown for dietary needs.', icon: 'user' },
+      { title: 'Digitising paper forms', description: 'Turn an old scanned form into one that can be completed on screen.', icon: 'scan' },
+    ],
+    faq: [
+      { question: 'Can I edit the form later?', answer: 'Yes. Save it as a project, or open the PDF again and adjust the fields.' },
+      { question: 'Will the form work in other PDF readers?', answer: 'The fields are standard PDF form fields that mainstream readers support. Test in the reader your recipients will use.' },
+      { question: 'Can people sign the form?', answer: 'They can add a signature with Sign PDF after filling it in.' },
+    ],
+  },
+
+  'png-to-pdf': {
+    title: 'PNG to PDF',
+    seoTitle: 'PNG to PDF: Convert Screenshots and Graphics to PDF',
+    metaDescription: 'Convert PNG screenshots, diagrams and graphics into a PDF without losing sharpness. Reorder pages and choose page size. Free and private.',
+    keywords: ['png to pdf', 'convert png to pdf', 'screenshot to pdf', 'png images to pdf', 'combine png into pdf'],
+    description: `
+      <p>PNG to PDF turns PNG images into PDF pages. PNG is the format of most screenshots, diagrams and exported graphics, and it's lossless, so text and sharp edges in your images stay crisp in the PDF.</p>
+      <p>Add several PNGs to combine them into one document in the order you choose. You can fit each page to its image, or place images on standard A4 or Letter pages with margins, and choose to fit, fill or keep the original size.</p>
+      <h3>Handy options</h3>
+      <ul>
+        <li><strong>Split into multiple PDFs</strong>: set how many images go in each PDF and download a ZIP, handy for turning a folder of screenshots into separate files.</li>
+        <li><strong>Transparent areas</strong> show as the page background.</li>
+      </ul>
+      <p>Mixing PNG with JPG, HEIC or other formats? Use <a href="/en/tools/image-to-pdf/">Image to PDF</a>, which accepts them all.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add PNG images', description: 'Drop your PNG files onto the page.' },
+      { step: 2, title: 'Order them', description: 'Drag the images into the order you want.' },
+      { step: 3, title: 'Choose layout', description: 'Set page size, orientation, margins and fit mode.' },
+      { step: 4, title: 'Convert', description: 'Click Convert to PDF and download.' },
+    ],
+    useCases: [
+      { title: 'Bug reports and evidence', description: 'Collect screenshots into one PDF to send to support or keep as a record.', icon: 'monitor' },
+      { title: 'Diagrams and charts', description: 'Put exported diagrams into a PDF without blurring their lines.', icon: 'bar-chart' },
+      { title: 'Design proofs', description: 'Send a client a PDF of PNG mock-ups.', icon: 'palette' },
+    ],
+    faq: [
+      { question: 'Will my screenshots stay sharp?', answer: 'Yes. PNG images are placed in the PDF without lossy recompression.' },
+      { question: 'Can I make one PDF per image?', answer: 'Yes. Use "Split into multiple PDFs" with 1 image per PDF and download them as a ZIP.' },
+      { question: 'Can I add JPG photos too?', answer: 'Use Image to PDF for a mix of formats.' },
+    ],
+  },
+
+  'n-up-pdf': {
+    title: 'N-Up PDF',
+    seoTitle: 'N-Up PDF: Print 2, 4 or More Pages per Sheet',
+    metaDescription: 'Put several PDF pages on one sheet: 2-up, 4-up, 9-up or a custom grid. Add borders, margins and choose reading order. Free, private, saves paper.',
+    keywords: ['n-up pdf', 'multiple pages per sheet pdf', '2 pages per sheet pdf', '4 up pdf', 'print slides as handouts'],
+    description: `
+      <p>N-Up PDF places several pages side by side on each sheet. Print a 40-slide deck as ten 4-up sheets, read two pages of a book side by side, or make a compact handout.</p>
+      <h3>Layout choices</h3>
+      <ul>
+        <li><strong>Pages per sheet</strong>: 2, 4, 6, 9 and more, or a custom grid of columns and rows.</li>
+        <li><strong>Output page size and orientation</strong>: 2-up usually looks best on landscape paper, 4-up on portrait.</li>
+        <li><strong>Reading order</strong>: left to right then down, or top to bottom.</li>
+        <li><strong>Margins, gutters and borders</strong>: add space and a thin border so pages are easy to tell apart.</li>
+      </ul>
+      <p>A preview shows how many sheets you'll end up with before you create the file.</p>
+      <h3>Good to know</h3>
+      <p>Each page gets smaller, so check that text is still readable, especially at 6-up and beyond. Unlike "print multiple pages" in a print dialog, this creates a PDF you can share, so everyone prints the same layout.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the file onto the page.' },
+      { step: 2, title: 'Pick a layout', description: 'Choose how many pages per sheet, or set a custom grid.' },
+      { step: 3, title: 'Adjust details', description: 'Set paper size, orientation, reading order, margins and borders.' },
+      { step: 4, title: 'Create and download', description: 'Create the N-up PDF and print or share it.' },
+    ],
+    useCases: [
+      { title: 'Lecture handouts', description: 'Print slides four or six to a page to save paper.', icon: 'presentation' },
+      { title: 'Proofreading', description: 'See spreads of a document side by side.', icon: 'book-open' },
+      { title: 'Cheat sheets', description: 'Shrink several reference pages onto one sheet.', icon: 'grid' },
+    ],
+    faq: [
+      { question: 'How many pages per sheet should I use?', answer: '2-up for normal reading, 4-up for slides, 6-up or more only for large text.' },
+      { question: 'Can I add lines between pages?', answer: 'Yes. Turn on borders and choose a colour.' },
+      { question: 'Is this different from my printer\'s multiple-pages setting?', answer: 'The result is the same on paper, but this creates a PDF you can send so everyone gets the same layout.' },
+    ],
+  },
+
+  'pdf-to-greyscale': {
+    title: 'PDF to Greyscale',
+    seoTitle: 'Convert PDF to Greyscale (Black and White)',
+    metaDescription: 'Turn a colour PDF into greyscale to save ink or meet submission rules. Choose the conversion method, quality and pages. Free and private.',
+    keywords: ['pdf to greyscale', 'pdf to black and white', 'convert pdf to grayscale', 'remove colour from pdf', 'pdf grayscale converter'],
+    description: `
+      <p>PDF to Greyscale removes colour from a PDF. That saves colour ink when printing, meets portals and printers that require black-and-white documents, and shows you how a document will look on a mono printer before you print a hundred copies.</p>
+      <h3>Conversion methods</h3>
+      <ul>
+        <li><strong>Luminosity</strong> (recommended) weights colours the way the eye perceives brightness, so reds and greens stay distinguishable.</li>
+        <li><strong>Average</strong> simply averages the colour channels.</li>
+        <li><strong>Lightness</strong> uses the midpoint of the brightest and darkest channel, which gives a flatter result.</li>
+      </ul>
+      <h3>Good to know</h3>
+      <p>Pages are rendered as greyscale images, so text on converted pages is no longer selectable. Choose a higher quality for small print, and limit the conversion to a page range if only some pages need it. If you need searchable text afterwards, run <a href="/en/tools/ocr-pdf/">OCR PDF</a> on the result.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the colour PDF onto the page.' },
+      { step: 2, title: 'Pick a method', description: 'Luminosity suits most documents.' },
+      { step: 3, title: 'Choose quality and pages', description: 'Set quality and, if needed, a page range.' },
+      { step: 4, title: 'Convert', description: 'Download the greyscale PDF.' },
+    ],
+    useCases: [
+      { title: 'Saving ink', description: 'Print colour reports in black and white without colour cartridges.', icon: 'printer' },
+      { title: 'Submission rules', description: 'Meet portals or print shops that require greyscale files.', icon: 'file-check' },
+      { title: 'Checking contrast', description: 'See whether charts still make sense without colour.', icon: 'eye' },
+    ],
+    faq: [
+      { question: 'Will the text still be selectable?', answer: 'No. Pages are rendered as greyscale images. Run OCR PDF afterwards if you need selectable text.' },
+      { question: 'Which method should I choose?', answer: 'Luminosity. It keeps colours that differ in brightness distinguishable.' },
+      { question: 'Will the file get smaller?', answer: 'It depends on the original. Image-heavy colour files often shrink; text-only files may grow because pages become images.' },
+    ],
+  },
+
+  'pdf-to-pptx': {
+    title: 'PDF to PowerPoint',
+    seoTitle: 'PDF to PowerPoint: Turn PDF Pages into Slides',
+    metaDescription: 'Convert a PDF into a PowerPoint file with one slide per page. Choose image quality. Free, runs in your browser, no upload.',
+    keywords: ['pdf to powerpoint', 'pdf to pptx', 'convert pdf to slides', 'pdf to ppt', 'pdf pages to slides'],
+    description: `
+      <p>PDF to PowerPoint creates a .pptx file with one slide for each page of your PDF. It's the quickest way to present a PDF in a slideshow, or to drop pages of a report into an existing deck.</p>
+      <h3>How it converts</h3>
+      <p>Each page is placed on its slide as a high-quality image, so the slide looks exactly like the PDF page, with fonts, charts and layout intact. The trade-off is that the text on the slide is part of the image, not editable text boxes. You can still add your own text, shapes and notes on top.</p>
+      <h3>Choosing quality</h3>
+      <ul>
+        <li><strong>150 DPI</strong> is a good balance for projecting.</li>
+        <li><strong>200–300 DPI</strong> keeps small print sharp on large screens, at a bigger file size.</li>
+        <li><strong>72 DPI</strong> keeps the file small for email.</li>
+      </ul>
+      <p>If you need to edit the text itself, convert with <a href="/en/tools/pdf-to-docx/">PDF to Word</a> instead and copy the text into your slides.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the PDF onto the page.' },
+      { step: 2, title: 'Pick image quality', description: 'Medium (150 DPI) suits most presentations.' },
+      { step: 3, title: 'Convert', description: 'Click Convert to PowerPoint.' },
+      { step: 4, title: 'Download and present', description: 'Open the .pptx and add notes or extra slides.' },
+    ],
+    useCases: [
+      { title: 'Presenting a report', description: 'Show pages of a PDF report in a meeting as slides.', icon: 'presentation' },
+      { title: 'Reusing pages in a deck', description: 'Copy individual slides into an existing presentation.', icon: 'copy' },
+      { title: 'Teaching', description: 'Turn worksheet pages into slides you can annotate in class.', icon: 'graduation-cap' },
+    ],
+    faq: [
+      { question: 'Can I edit the text on the slides?', answer: 'No. Each slide contains an image of the page. Add new text boxes on top, or use PDF to Word to get editable text.' },
+      { question: 'Will the slides look like the PDF?', answer: 'Yes. Because each page is an image, fonts and layout are preserved exactly.' },
+      { question: 'Is my PDF uploaded?', answer: 'No. Conversion happens in your browser.' },
+    ],
+  },
+
+  'extract-images': {
+    title: 'Extract Images from PDF',
+    seoTitle: 'Extract Images from a PDF',
+    metaDescription: 'Save the photos and graphics embedded in a PDF as image files. Filter out tiny icons, download one by one or as ZIP. Free and private.',
+    keywords: ['extract images from pdf', 'save images from pdf', 'pdf image extractor', 'get pictures out of pdf', 'download images from pdf'],
+    description: `
+      <p>Extract Images pulls out the pictures embedded in a PDF (photos, illustrations, logos and charts saved as images) and saves them as separate image files. You get the images themselves, not screenshots of the pages.</p>
+      <h3>Filtering out the clutter</h3>
+      <p>PDFs often contain lots of tiny images: bullets, icons, decorative lines and background tiles. Set a <strong>minimum width, height or file size</strong> to skip them and keep only the images you care about.</p>
+      <h3>Good to know</h3>
+      <ul>
+        <li>Each image is extracted as it was stored in the PDF, which is often at higher resolution than it appears on the page.</li>
+        <li>Charts and diagrams drawn as vector shapes aren't images, so they won't be extracted. Use <a href="/en/tools/pdf-to-png/">PDF to PNG</a> to capture the whole page, or <a href="/en/tools/vector-extractor/">Vector Extractor</a>.</li>
+        <li>In a scanned PDF, each page is usually one big image, so you'll get one image per page.</li>
+        <li>Only reuse images you have the right to use.</li>
+      </ul>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add PDFs', description: 'Select one or more PDFs.' },
+      { step: 2, title: 'Set filters', description: 'Set minimum width, height or size to skip small icons.' },
+      { step: 3, title: 'Extract', description: 'Click Extract Images and browse the results.' },
+      { step: 4, title: 'Download', description: 'Save individual images or download them all as a ZIP.' },
+    ],
+    useCases: [
+      { title: 'Recovering your photos', description: 'Get photos back out of a brochure or report when you no longer have the originals.', icon: 'image' },
+      { title: 'Reusing logos and graphics', description: 'Pull your own logo or product shots from a PDF for a new document.', icon: 'palette' },
+      { title: 'Research', description: 'Collect figures from papers for notes and presentations, with proper attribution.', icon: 'book' },
+    ],
+    faq: [
+      { question: 'Why are some charts missing?', answer: 'Charts drawn as vector shapes are not images. Convert the page with PDF to PNG instead.' },
+      { question: 'Are images extracted at full quality?', answer: 'Yes. They are saved as stored in the PDF, often at higher resolution than displayed.' },
+      { question: 'Why did I get one image per page?', answer: 'The PDF is probably a scan, where each page is a single image.' },
+    ],
+  },
+
+  'extract-tables': {
+    title: 'Extract Tables from PDF',
+    seoTitle: 'Extract Tables from a PDF to CSV, JSON or Markdown',
+    metaDescription: 'Find tables in a PDF and export them as CSV, JSON or Markdown. Set page range and minimum size. Free, private, nothing uploaded.',
+    keywords: ['extract tables from pdf', 'pdf table to csv', 'pdf table extractor', 'pdf to json table', 'pdf table to markdown'],
+    description: `
+      <p>Extract Tables finds the tables in a PDF and gives you their contents as structured data. Choose the format that fits what you'll do next:</p>
+      <ul>
+        <li><strong>CSV</strong> opens in any spreadsheet program and imports into most databases.</li>
+        <li><strong>JSON</strong> is easy to process in code and scripts.</li>
+        <li><strong>Markdown</strong> pastes straight into documentation, wikis and notes.</li>
+      </ul>
+      <h3>Tuning the detection</h3>
+      <p>Set a <strong>page range</strong> to look only where the tables are, and a <strong>minimum number of columns and rows</strong> so that two-column layouts and short lists aren't mistaken for tables. You can also include the page number with each table so you know where it came from.</p>
+      <h3>Good to know</h3>
+      <p>Detection works on PDFs with real text. Run scans through <a href="/en/tools/ocr-pdf/">OCR PDF</a> first. For an Excel workbook with one sheet per page, use <a href="/en/tools/pdf-to-excel/">PDF to Excel</a>.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the PDF with tables onto the page.' },
+      { step: 2, title: 'Choose a format', description: 'CSV, JSON or Markdown.' },
+      { step: 3, title: 'Narrow it down', description: 'Set a page range and minimum columns and rows if needed.' },
+      { step: 4, title: 'Extract and download', description: 'Click Extract Tables and save the file.' },
+    ],
+    useCases: [
+      { title: 'Data analysis', description: 'Load tables from reports into a spreadsheet or script.', icon: 'database' },
+      { title: 'Documentation', description: 'Move a table from a PDF manual into a wiki as Markdown.', icon: 'book' },
+      { title: 'Automation', description: 'Feed table data as JSON into your own tools.', icon: 'zap' },
+    ],
+    faq: [
+      { question: 'Does it work on scanned PDFs?', answer: 'Run OCR PDF first so the tables contain real text.' },
+      { question: 'It picked up text that is not a table.', answer: 'Raise the minimum columns and rows so only real tables are detected.' },
+      { question: 'Can I get Excel output?', answer: 'Use PDF to Excel for an .xlsx workbook, or open the CSV in Excel.' },
+    ],
+  },
+
+  'find-and-redact': {
+    title: 'Find and Redact',
+    seoTitle: 'Find and Redact: Search a PDF and Black Out Every Match',
+    metaDescription: 'Search a PDF for names, numbers or patterns and redact every match at once. Supports whole words, case and regular expressions. Free and private.',
+    keywords: ['find and redact pdf', 'redact all instances pdf', 'search and redact', 'redact names in pdf', 'regex redaction pdf'],
+    description: `
+      <p>When a name, account number or email address appears dozens of times in a long document, marking each one by hand is slow and it's easy to miss one. Find and Redact searches the whole PDF and lets you redact every match in one go.</p>
+      <h3>Searching precisely</h3>
+      <ul>
+        <li>Enter several terms at once, separated by commas or one per line.</li>
+        <li><strong>Case sensitive</strong> and <strong>whole words only</strong> avoid catching parts of other words.</li>
+        <li><strong>Regular expressions</strong> match patterns rather than fixed text, such as any 10-digit number or any email address.</li>
+      </ul>
+      <p>Every match is listed with its page so you can review them, filter by page, and untick any that shouldn't be redacted. Choose the redaction colour, and optionally print replacement text such as <code>[REDACTED]</code> in the box.</p>
+      <h3>Good to know</h3>
+      <p>Search only finds real text. Text inside scanned images or photos won't be found; use <a href="/en/tools/redact-pdf/">Redact PDF</a> to mark those areas by hand. Afterwards, check the result by trying to search for or copy one of the redacted terms. Our guide on <a href="/en/blog/how-to-redact-a-pdf-properly/">redacting a PDF properly</a> covers the rest of the checklist.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the document onto the page.' },
+      { step: 2, title: 'Enter search terms', description: 'Type names, numbers or patterns, and set case, whole-word or regex options.' },
+      { step: 3, title: 'Review matches', description: 'Check the list and untick anything that should stay.' },
+      { step: 4, title: 'Redact and download', description: 'Apply the redactions and verify the result.' },
+    ],
+    useCases: [
+      { title: 'Anonymising documents', description: 'Remove every mention of a person before sharing a report.', icon: 'user' },
+      { title: 'Financial records', description: 'Black out all account and card numbers with one pattern.', icon: 'database' },
+      { title: 'Disclosure', description: 'Redact the same confidential terms throughout a long bundle.', icon: 'scale' },
+    ],
+    faq: [
+      { question: 'Can it find text in scanned pages?', answer: 'No, only real text. Use Redact PDF to mark areas on scans, or run OCR first to find what is there.' },
+      { question: 'How do I match all email addresses?', answer: 'Turn on regular expressions and use a pattern for emails, then review the matches before redacting.' },
+      { question: 'Can I skip some matches?', answer: 'Yes. Untick any match in the list before applying.' },
+    ],
+  },
+
+  'sanitize-pdf': {
+    title: 'Sanitize PDF',
+    seoTitle: 'Sanitize PDF: Remove Scripts, Attachments, Links and Hidden Data',
+    metaDescription: 'Strip JavaScript, attachments, external links, form actions, metadata and annotations from a PDF before you share or open it. Free and private.',
+    keywords: ['sanitize pdf', 'remove javascript from pdf', 'clean pdf', 'remove attachments pdf', 'safe pdf', 'strip hidden data pdf'],
+    description: `
+      <p>Sanitize PDF removes the parts of a PDF that can do something rather than just display: scripts, embedded files, links to outside websites and form actions that send data somewhere. It can also strip metadata and annotations. What's left is the visible document.</p>
+      <h3>What you can remove</h3>
+      <ul>
+        <li><strong>JavaScript</strong>: code that runs when the document opens or when you click.</li>
+        <li><strong>Attachments</strong>: other files hidden inside the PDF.</li>
+        <li><strong>External links</strong>: links that open websites.</li>
+        <li><strong>Form actions</strong>: buttons that submit data to a server.</li>
+        <li><strong>Metadata</strong>: author, software and dates.</li>
+        <li><strong>Annotations</strong>: comments, highlights and markups.</li>
+      </ul>
+      <h3>When to use it</h3>
+      <p>Before publishing a document, or sharing one that came from outside your organisation, sanitizing removes content that could be unwanted or unsafe. It's also a sensible step before archiving. See <a href="/en/blog/can-a-pdf-have-a-virus/">can a PDF have a virus?</a> for background. For deeper removal of hidden layers and earlier versions, use <a href="/en/tools/deep-sanitize/">Deep Metadata Sanitizer</a>.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the file onto the page. It is processed in your browser.' },
+      { step: 2, title: 'Choose what to remove', description: 'Tick scripts, attachments, links, form actions, metadata or annotations.' },
+      { step: 3, title: 'Sanitize', description: 'Click Sanitize PDF. The removed items are listed.' },
+      { step: 4, title: 'Download', description: 'Save the cleaned copy.' },
+    ],
+    useCases: [
+      { title: 'Publishing', description: 'Clean documents before putting them on a website.', icon: 'globe' },
+      { title: 'Files from outside', description: 'Remove active content from PDFs received from unknown senders.', icon: 'shield' },
+      { title: 'Archiving', description: 'Keep only the visible content in long-term records.', icon: 'archive' },
+    ],
+    faq: [
+      { question: 'Does sanitizing change how the pages look?', answer: 'Visible page content stays. Removing annotations takes away comments and highlights, so leave that option off if you need them.' },
+      { question: 'Will links stop working?', answer: 'If you remove external links, yes. Internal navigation within the document is unaffected.' },
+      { question: 'Is it safe to sanitize a suspicious file here?', answer: 'The tool rewrites the file without running any of its scripts, and the file never leaves your device.' },
+    ],
+  },
+
+  'repair-pdf': {
+    title: 'Repair PDF',
+    seoTitle: 'Repair a Damaged or Corrupted PDF',
+    metaDescription: 'Fix PDFs that will not open, show errors or display blank pages. Rebuilds the file structure in your browser with qpdf. Free and private.',
+    keywords: ['repair pdf', 'fix corrupted pdf', 'pdf won\'t open', 'recover damaged pdf', 'pdf repair tool free'],
+    description: `
+      <p>PDFs get damaged more often than you'd think: a download that stopped early, an email attachment that was mangled, a file saved by buggy software, or a disk error. The symptoms are familiar: "the file is damaged and could not be repaired", missing pages, or a reader that crashes.</p>
+      <p>Repair PDF rebuilds the file's internal structure using qpdf, a long-established open-source PDF toolkit, running in your browser. It reconstructs the cross-reference table that tells a reader where each part of the file is, and rewrites the document cleanly. Many "broken" files open normally afterwards.</p>
+      <h3>What it can and can't fix</h3>
+      <ul>
+        <li><strong>Usually fixable</strong>: broken or missing cross-reference tables, wrong offsets, structural errors from bad software.</li>
+        <li><strong>Partly fixable</strong>: files cut off part-way; pages before the cut are often recovered.</li>
+        <li><strong>Not fixable</strong>: data that's simply missing or overwritten. If a download stopped half-way, downloading it again is the real fix.</li>
+      </ul>
+      <p>Repairing is also a good first step when another tool refuses a file, or before converting to <a href="/en/tools/pdf-to-pdfa/">PDF/A</a>.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the damaged PDFs', description: 'Drop one or more files onto the page.' },
+      { step: 2, title: 'Repair', description: 'Click Repair PDFs.' },
+      { step: 3, title: 'Download and check', description: 'Open the repaired file and check every page.' },
+    ],
+    useCases: [
+      { title: 'Files that will not open', description: 'Rescue a PDF that shows a "damaged file" error.', icon: 'refresh-cw' },
+      { title: 'Before other tools', description: 'Fix a file that merge, compress or convert tools reject.', icon: 'check-circle' },
+      { title: 'Old archives', description: 'Clean up PDFs produced by outdated software before archiving.', icon: 'history' },
+    ],
+    faq: [
+      { question: 'Can it recover a half-downloaded file?', answer: 'Sometimes it recovers the pages that arrived. Downloading the file again is the more reliable fix.' },
+      { question: 'Will repairing change the content?', answer: 'No. It rebuilds the structure; the pages themselves are unchanged.' },
+      { question: 'Is my file uploaded?', answer: 'No. qpdf runs in your browser.' },
+    ],
+  },
+
+  'fix-page-size': {
+    title: 'Fix Page Size',
+    seoTitle: 'Fix PDF Page Size: Make Every Page A4, Letter or Custom',
+    metaDescription: 'Convert mixed page sizes in a PDF to one size such as A4 or Letter. Fit, fill, stretch or centre the content. Free and private.',
+    keywords: ['change pdf page size', 'resize pdf to a4', 'pdf to letter size', 'uniform page size pdf', 'convert pdf page size'],
+    description: `
+      <p>A merged PDF often mixes page sizes: an A4 report, a US Letter form, a phone-photo page that's tall and narrow. Printers then scale each page differently or ask for different paper, and portals sometimes reject the file. Fix Page Size puts every page on the same size of paper.</p>
+      <h3>How content is placed</h3>
+      <ul>
+        <li><strong>Fit</strong>: scales content to fit inside the page without distortion. The safest choice.</li>
+        <li><strong>Fill</strong>: scales content to cover the whole page, which may crop the edges.</li>
+        <li><strong>Stretch</strong>: fills the page exactly, distorting the content if the proportions differ.</li>
+        <li><strong>Center</strong>: keeps the original size and centres it on the new page.</li>
+      </ul>
+      <p>Choose a standard size such as A4 or Letter, or enter a custom width and height in points (72 points = 1 inch). Orientation can follow each page automatically or be fixed to portrait or landscape.</p>
+      <p>Check sizes before and after with <a href="/en/tools/page-dimensions/">Page Dimensions</a>. For printing tips, see <a href="/en/blog/crop-pdf-margins-for-printing/">cropping and fixing page sizes for print</a>.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the file onto the page.' },
+      { step: 2, title: 'Choose the size', description: 'Pick A4, Letter or another size, or enter a custom size.' },
+      { step: 3, title: 'Choose scaling', description: 'Fit is safest; Fill, Stretch and Center suit special cases.' },
+      { step: 4, title: 'Apply and download', description: 'Click Fix Page Sizes and save.' },
+    ],
+    useCases: [
+      { title: 'Printing mixed documents', description: 'Make every page print on A4 or Letter without surprises.', icon: 'printer' },
+      { title: 'Portal requirements', description: 'Meet upload rules that require a specific page size.', icon: 'file-check' },
+      { title: 'International documents', description: 'Convert US Letter files to A4, or the other way round.', icon: 'globe' },
+    ],
+    faq: [
+      { question: 'Which scaling mode should I use?', answer: 'Fit. It never crops or distorts content.' },
+      { question: 'How do I enter a custom size?', answer: 'Choose Custom and enter width and height in points. 72 points equal one inch; A4 is 595 × 842 points.' },
+      { question: 'Will text get blurry?', answer: 'No. Content is scaled, not rasterised, so text stays sharp.' },
+    ],
+  },
+
+  'compare-pdfs': {
+    title: 'Compare PDFs',
+    seoTitle: 'Compare Two PDFs and See What Changed',
+    metaDescription: 'Compare two versions of a PDF side by side, as an overlay, or as a highlighted difference view. Spot changed text and layout. Free and private.',
+    keywords: ['compare pdf', 'compare two pdf files', 'pdf diff', 'find differences between pdfs', 'compare pdf versions'],
+    description: `
+      <p>Compare PDFs shows what's different between two versions of a document: a contract before and after the other side's edits, a revised report, or a new edition of a form. Add the original and the modified file and step through the pages.</p>
+      <h3>Three ways to look</h3>
+      <ul>
+        <li><strong>Side by side</strong>: both versions next to each other, page by page.</li>
+        <li><strong>Overlay</strong>: one on top of the other with adjustable opacity, which makes small shifts in layout obvious.</li>
+        <li><strong>Differences</strong>: changed areas highlighted in red so you can jump straight to them.</li>
+      </ul>
+      <p>The page overview shows which pages contain changes, and fullscreen mode helps with detailed documents.</p>
+      <h3>Why compare locally</h3>
+      <p>The documents people compare are often contracts and drafts under negotiation. Comparing in your browser means neither version is uploaded. Still, read changed pages carefully: a comparison tool shows you where to look, but the judgement about what a change means is yours.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the original', description: 'Upload the first (original) PDF.' },
+      { step: 2, title: 'Add the new version', description: 'Upload the second (modified) PDF.' },
+      { step: 3, title: 'Compare', description: 'Click Compare PDFs.' },
+      { step: 4, title: 'Review', description: 'Switch between side by side, overlay and differences, and use the page overview to find changes.' },
+    ],
+    useCases: [
+      { title: 'Contract negotiation', description: 'Check exactly what changed in the latest draft before signing.', icon: 'file-signature' },
+      { title: 'Proofreading revisions', description: 'Confirm that requested corrections were made and nothing else changed.', icon: 'search' },
+      { title: 'Form versions', description: 'See what changed in a new edition of an official form.', icon: 'clipboard-check' },
+    ],
+    faq: [
+      { question: 'Does it work on scanned PDFs?', answer: 'The visual overlay and difference views work on any pages. Text-level comparison needs real text, so run OCR on scans first.' },
+      { question: 'Do the files need the same number of pages?', answer: 'No, but inserted or removed pages shift everything after them, so compare matching pages.' },
+      { question: 'Are my documents uploaded?', answer: 'No. The comparison runs in your browser.' },
+    ],
+  },
+
+  'digital-sign-pdf': {
+    title: 'Digital Signature',
+    seoTitle: 'Digitally Sign a PDF with a Certificate (.pfx, .p12, .pem)',
+    metaDescription: 'Apply a certificate-based digital signature to a PDF using your own .pfx, .p12 or .pem certificate. Optional visible signature. Free and private.',
+    keywords: ['digital signature pdf', 'sign pdf with certificate', 'pfx sign pdf', 'p12 pdf signature', 'certificate signature pdf'],
+    description: `
+      <p>A digital signature is different from a picture of your handwriting. It uses a certificate to mathematically seal the document: anyone can check who signed it, and any change made after signing shows up as a broken signature. Some legal, business and government processes require this kind of signature.</p>
+      <h3>What you need</h3>
+      <p>A signing certificate in <strong>.pfx, .p12 or .pem</strong> format, and its password. Certificates are issued by certificate authorities, employers or some national ID schemes. Your certificate and its password are used only in your browser and never sent anywhere.</p>
+      <h3>Options</h3>
+      <ul>
+        <li><strong>Reason, location and contact info</strong> are recorded in the signature.</li>
+        <li><strong>Visible signature</strong>: add a box on the first, last or every page, with optional image and text, so readers see the signature on the page as well as in the signature panel.</li>
+      </ul>
+      <h3>Good to know</h3>
+      <p>Sign last: editing the PDF afterwards invalidates the signature. An expired certificate can still sign, but readers will show the signature as invalid. Check a signed file with <a href="/en/tools/validate-signature/">Validate Signature</a>. For everyday agreements, a simple <a href="/en/tools/sign-pdf/">drawn or typed signature</a> is often enough.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the PDF', description: 'Drop the final version of the document onto the page.' },
+      { step: 2, title: 'Load your certificate', description: 'Upload your .pfx, .p12 or .pem file and unlock it with its password.' },
+      { step: 3, title: 'Set signature details', description: 'Add a reason, location and contact info, and choose whether to show a visible signature.' },
+      { step: 4, title: 'Sign and download', description: 'Sign the PDF and check it with Validate Signature.' },
+    ],
+    useCases: [
+      { title: 'Regulated submissions', description: 'Sign documents for processes that require certificate signatures.', icon: 'scale' },
+      { title: 'Tamper evidence', description: 'Make any later change to a report or certificate detectable.', icon: 'lock' },
+      { title: 'Business approvals', description: 'Sign approvals with the certificate issued by your organisation.', icon: 'briefcase' },
+    ],
+    faq: [
+      { question: 'Is my certificate uploaded?', answer: 'No. The certificate and password are used in your browser only.' },
+      { question: 'Why does the signature show as invalid?', answer: 'Common reasons are an expired certificate, a certificate the reader does not trust, or changes made after signing.' },
+      { question: 'What is the difference from Sign PDF?', answer: 'Sign PDF places an image of your signature. A digital signature cryptographically seals the document and identifies the signer.' },
+    ],
+  },
 };
