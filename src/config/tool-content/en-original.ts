@@ -1801,4 +1801,668 @@ export const toolContentEnOriginal: Record<string, ToolContent> = {
       { question: 'What is the difference from Sign PDF?', answer: 'Sign PDF places an image of your signature. A digital signature cryptographically seals the document and identifies the signer.' },
     ],
   },
+
+  // ==================== BATCH 3 ====================
+  'epub-to-pdf': {
+    title: 'EPUB to PDF',
+    seoTitle: 'EPUB to PDF: Convert E-books with Real, Searchable Text',
+    metaDescription: 'Convert EPUB e-books to PDF in your browser. Text stays real and searchable, not images. Free, no upload, no account.',
+    keywords: ['epub to pdf', 'convert epub to pdf', 'ebook to pdf', 'epub converter', 'epub to pdf free'],
+    description: `
+      <p>EPUB is the most common e-book format, but it's designed to reflow on e-readers, not to print or to open on every device. EPUB to PDF lays the book out into fixed pages so you can print it, annotate it in a PDF reader, or open it on a device that doesn't read EPUB.</p>
+      <p>The conversion uses PyMuPDF, an established open-source document engine, running in your browser. Text is converted as real text, so the PDF stays searchable and selectable, and much smaller than it would be if every page were an image.</p>
+      <h3>Good to know</h3>
+      <ul>
+        <li>E-books with DRM (copy protection) can't be converted. This tool is for books you own without DRM, such as many free classics, self-published titles and documents you made yourself.</li>
+        <li>EPUB layout is flexible, so the page breaks in the PDF won't match any particular e-reader.</li>
+        <li>The converter downloads the first time you use it, then starts faster.</li>
+      </ul>
+      <p>Other e-book formats: <a href="/en/tools/mobi-to-pdf/">MOBI and AZW</a>, <a href="/en/tools/fb2-to-pdf/">FB2</a> and <a href="/en/tools/djvu-to-pdf/">DjVu</a>.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the EPUB', description: 'Drop an .epub file onto the page.' },
+      { step: 2, title: 'Convert', description: 'Click Convert to PDF. The first run takes longer while the converter loads.' },
+      { step: 3, title: 'Download', description: 'Save the PDF and open it in any reader.' },
+    ],
+    useCases: [
+      { title: 'Printing a book', description: 'Print chapters of a DRM-free e-book for study or reading on paper.', icon: 'printer' },
+      { title: 'Annotating', description: 'Highlight and comment in a PDF reader that has better markup tools.', icon: 'edit' },
+      { title: 'Any device', description: 'Read on a device or app that only supports PDF.', icon: 'tablet' },
+    ],
+    faq: [
+      { question: 'Will the text be searchable?', answer: 'Yes. Text is converted as real text, not images.' },
+      { question: 'Can I convert books with DRM?', answer: 'No. Copy-protected e-books cannot be converted.' },
+      { question: 'Are images included?', answer: 'Yes. Images in the e-book are placed in the PDF.' },
+    ],
+  },
+
+  'mobi-to-pdf': {
+    title: 'MOBI to PDF',
+    seoTitle: 'MOBI to PDF: Convert Kindle-format E-books (MOBI, AZW, AZW3)',
+    metaDescription: 'Convert DRM-free MOBI, AZW and AZW3 e-books to PDF with searchable text. Free and private, runs in your browser.',
+    keywords: ['mobi to pdf', 'azw3 to pdf', 'azw to pdf', 'kindle book to pdf', 'convert mobi'],
+    description: `
+      <p>MOBI, AZW and AZW3 are e-book formats used mainly by Kindle-family readers. MOBI to PDF converts DRM-free files in those formats into a standard PDF that opens anywhere, prints properly, and keeps its text searchable.</p>
+      <p>The conversion runs with PyMuPDF in your browser, so the book isn't uploaded, and text stays as real text rather than pictures of pages.</p>
+      <h3>About DRM</h3>
+      <p>E-books bought from online stores are usually copy-protected and can't be converted by this or any legitimate tool. Files that convert are typically your own documents sent to an e-reader, free public-domain books, and DRM-free purchases.</p>
+      <p>For EPUB files, use <a href="/en/tools/epub-to-pdf/">EPUB to PDF</a>.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the e-book', description: 'Drop a .mobi, .azw or .azw3 file onto the page.' },
+      { step: 2, title: 'Convert', description: 'Click Convert to PDF and wait for the converter on first use.' },
+      { step: 3, title: 'Download', description: 'Save the PDF.' },
+    ],
+    useCases: [
+      { title: 'Your own documents', description: 'Get back a PDF of a document you converted for your e-reader.', icon: 'file-text' },
+      { title: 'Public-domain books', description: 'Print or annotate free classics downloaded in MOBI format.', icon: 'book' },
+      { title: 'Switching devices', description: 'Read DRM-free books on a tablet or computer without a Kindle app.', icon: 'tablet' },
+    ],
+    faq: [
+      { question: 'Why does my book not convert?', answer: 'It is most likely DRM-protected. Only DRM-free files can be converted.' },
+      { question: 'Is AZW3 supported?', answer: 'Yes. MOBI, AZW and AZW3 files are accepted.' },
+      { question: 'Will the PDF be searchable?', answer: 'Yes. Text is kept as real text.' },
+    ],
+  },
+
+  'djvu-to-pdf': {
+    title: 'DJVU to PDF',
+    seoTitle: 'DjVu to PDF: Convert Scanned Books and Documents',
+    metaDescription: 'Convert DjVu (.djvu, .djv) scanned books to PDF. Choose output DPI and image quality. Free, private, nothing uploaded.',
+    keywords: ['djvu to pdf', 'convert djvu', 'djv to pdf', 'djvu converter free', 'open djvu file'],
+    description: `
+      <p>DjVu is a format built for scanned books and papers. It compresses scans very efficiently, which is why so many digitised books and old journals are distributed as .djvu files, but few devices and apps can open it. DjVu to PDF converts those files into a PDF that works everywhere.</p>
+      <h3>Choosing settings</h3>
+      <ul>
+        <li><strong>Output DPI</strong> sets the resolution of each page. 150 DPI is comfortable for screen reading; 300 DPI is better for printing and small print.</li>
+        <li><strong>Image quality</strong> controls JPEG compression of the pages. Lower quality makes a smaller file.</li>
+      </ul>
+      <h3>Good to know</h3>
+      <p>Pages are converted as images, so expect the PDF to be larger than the DjVu file, which is unusually compact. If the scan needs to be searchable, run the PDF through <a href="/en/tools/ocr-pdf/">OCR PDF</a>, and use <a href="/en/tools/compress-pdf/">Compress PDF</a> if it's too big.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the DjVu file', description: 'Drop a .djvu or .djv file onto the page.' },
+      { step: 2, title: 'Set DPI and quality', description: 'Pick a resolution and image quality for the pages.' },
+      { step: 3, title: 'Convert and download', description: 'Save the PDF.' },
+    ],
+    useCases: [
+      { title: 'Digitised books', description: 'Read scanned library books on devices without a DjVu reader.', icon: 'book-open' },
+      { title: 'Old journals and papers', description: 'Convert archive scans for citation and annotation.', icon: 'archive' },
+      { title: 'Printing', description: 'Print pages of a DjVu document from any PDF reader.', icon: 'printer' },
+    ],
+    faq: [
+      { question: 'Why is the PDF bigger than the DjVu?', answer: 'DjVu compresses scans exceptionally well. Lower the DPI or quality, or compress the PDF afterwards.' },
+      { question: 'Can I search the text?', answer: 'Run OCR PDF on the result to add searchable text.' },
+      { question: 'What DPI should I choose?', answer: '150 for reading on screen, 300 for printing.' },
+    ],
+  },
+
+  'xps-to-pdf': {
+    title: 'XPS to PDF',
+    seoTitle: 'XPS to PDF: Convert XPS and OXPS Print Files',
+    metaDescription: 'Convert XPS documents, often created by "print to file" on Windows, into PDF. Free, private conversion in your browser.',
+    keywords: ['xps to pdf', 'convert xps to pdf', 'open xps file', 'xps converter', 'microsoft xps to pdf'],
+    description: `
+      <p>XPS is a fixed-layout document format, similar in idea to PDF. You usually end up with an XPS file by accident: choosing the "XPS Document Writer" printer on Windows, or receiving a file from software that exports XPS. Most people, and most upload forms, expect PDF instead.</p>
+      <p>XPS to PDF converts the file with PyMuPDF running in your browser. Because XPS already describes fixed pages, layout carries across faithfully, and text remains selectable.</p>
+      <h3>Good to know</h3>
+      <ul>
+        <li>The converter downloads the first time you use it.</li>
+        <li>To avoid XPS in future, choose a "Print to PDF" printer instead of the XPS writer when saving from other programs.</li>
+      </ul>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the XPS file', description: 'Drop an .xps file onto the page.' },
+      { step: 2, title: 'Convert', description: 'Click Convert to PDF.' },
+      { step: 3, title: 'Download', description: 'Save the PDF.' },
+    ],
+    useCases: [
+      { title: 'Accidental XPS prints', description: 'Turn a file "printed" to XPS into a PDF you can send.', icon: 'printer' },
+      { title: 'Upload forms', description: 'Submit documents to portals that only accept PDF.', icon: 'globe' },
+      { title: 'Sharing', description: 'Send a document recipients can open on any device.', icon: 'mail' },
+    ],
+    faq: [
+      { question: 'What is an XPS file?', answer: 'A fixed-layout document format often created by the XPS Document Writer printer on Windows.' },
+      { question: 'Will the layout change?', answer: 'No. XPS pages are fixed, so they convert to matching PDF pages.' },
+      { question: 'Is the file uploaded?', answer: 'No. Conversion happens in your browser.' },
+    ],
+  },
+
+  'markdown-to-pdf': {
+    title: 'Markdown to PDF',
+    seoTitle: 'Markdown to PDF: Write or Upload .md and Export a Clean PDF',
+    metaDescription: 'Convert Markdown to a styled PDF with tables, task lists and code highlighting. Upload a .md file or write in the editor with live preview. Free.',
+    keywords: ['markdown to pdf', 'md to pdf', 'convert markdown to pdf', 'readme to pdf', 'markdown pdf export'],
+    description: `
+      <p>Markdown to PDF turns Markdown into a neatly formatted PDF. Upload a .md file, or write directly in the editor and watch the preview update as you type.</p>
+      <h3>What's supported</h3>
+      <ul>
+        <li>Headings, lists, links, images, quotes and emphasis.</li>
+        <li><strong>GitHub Flavored Markdown</strong>: tables, task lists and strikethrough.</li>
+        <li><strong>Syntax highlighting</strong> for code blocks.</li>
+        <li>A choice of theme, page size and font size.</li>
+      </ul>
+      <p>It's ideal for README files, notes, documentation and reports written in Markdown, and for anyone who'd rather write in plain text than fight a word processor's formatting.</p>
+      <p>Going the other way? <a href="/en/tools/pdf-to-markdown/">PDF to Markdown</a> extracts a PDF's text as Markdown.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Upload or write', description: 'Upload a .md file, or switch to the editor and type.' },
+      { step: 2, title: 'Check the preview', description: 'Turn on preview to see the formatted result.' },
+      { step: 3, title: 'Choose options', description: 'Pick a theme, page size and font size; enable tables and code highlighting.' },
+      { step: 4, title: 'Convert', description: 'Download the PDF.' },
+    ],
+    useCases: [
+      { title: 'Project documentation', description: 'Share a README or guide as a PDF with people who do not use code tools.', icon: 'book' },
+      { title: 'Notes and reports', description: 'Write in plain text and export a tidy document.', icon: 'file-text' },
+      { title: 'Coursework', description: 'Submit Markdown-written assignments in the PDF format markers expect.', icon: 'graduation-cap' },
+    ],
+    faq: [
+      { question: 'Are tables supported?', answer: 'Yes, with GitHub Flavored Markdown turned on.' },
+      { question: 'Can I write Markdown without a file?', answer: 'Yes. Use the built-in editor with live preview.' },
+      { question: 'Is code highlighted?', answer: 'Yes, if syntax highlighting is enabled.' },
+    ],
+  },
+
+  'txt-to-pdf': {
+    title: 'Text to PDF',
+    seoTitle: 'Text to PDF: Convert .txt Files with Your Choice of Font',
+    metaDescription: 'Convert plain text files to PDF. Choose font, size, line spacing and page size, keep line breaks and wrap long lines. Free and private.',
+    keywords: ['txt to pdf', 'text to pdf', 'convert text file to pdf', 'notepad to pdf', 'plain text to pdf'],
+    description: `
+      <p>Text to PDF turns plain .txt files into PDFs with proper margins, wrapping and page breaks. It's handy for notes, logs, lists, transcripts and anything written in a basic text editor that needs to be shared, printed or uploaded as a document.</p>
+      <h3>Options</h3>
+      <ul>
+        <li><strong>Font, size and line spacing</strong>: a monospaced font keeps columns and code lined up; a proportional font reads better for prose.</li>
+        <li><strong>Preserve line breaks</strong>: keep the text's lines exactly as written, which matters for poems, addresses and logs.</li>
+        <li><strong>Wrap long lines</strong>: stop long lines running off the page.</li>
+        <li><strong>Page size</strong>: A4, Letter and others.</li>
+      </ul>
+      <p>You can convert several text files at once. For headings, lists and tables, write in Markdown and use <a href="/en/tools/markdown-to-pdf/">Markdown to PDF</a> instead.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add text files', description: 'Drop one or more .txt files onto the page.' },
+      { step: 2, title: 'Choose formatting', description: 'Pick font, size, line spacing and page size.' },
+      { step: 3, title: 'Set line handling', description: 'Keep line breaks and wrap long lines as needed.' },
+      { step: 4, title: 'Convert', description: 'Download the PDF.' },
+    ],
+    useCases: [
+      { title: 'Logs and records', description: 'Turn exported logs or chat transcripts into a document for a report.', icon: 'file-text' },
+      { title: 'Notes', description: 'Print or share notes written in a basic text editor.', icon: 'edit' },
+      { title: 'Code listings', description: 'Print source code in a monospaced font with lines intact.', icon: 'monitor' },
+    ],
+    faq: [
+      { question: 'Which font should I use for code?', answer: 'A monospaced font, so columns and indentation line up.' },
+      { question: 'Will very long lines be cut off?', answer: 'Not if "Wrap long lines" is on.' },
+      { question: 'Can I convert several files at once?', answer: 'Yes. Add multiple .txt files.' },
+    ],
+  },
+
+  'email-to-pdf': {
+    title: 'Email to PDF',
+    seoTitle: 'Email to PDF: Save .eml and .msg Messages as PDF',
+    metaDescription: 'Convert saved emails (.eml, .msg) to PDF with headers, body and attachments. Include CC/BCC, set timezone, embed attachments. Free and private.',
+    keywords: ['email to pdf', 'eml to pdf', 'msg to pdf', 'save email as pdf', 'convert outlook email to pdf'],
+    description: `
+      <p>Email to PDF turns a saved email message into a PDF record: sender, recipients, date, subject and the message body, laid out like a printed email. It accepts both <strong>.eml</strong> files (saved by most mail apps) and <strong>.msg</strong> files (saved from desktop Outlook).</p>
+      <h3>Options</h3>
+      <ul>
+        <li><strong>Include CC/BCC</strong> to show everyone the message was sent to.</li>
+        <li><strong>Embed attachments</strong> so the original files travel inside the PDF, or just <strong>list attachments</strong> by name.</li>
+        <li><strong>Timezone</strong>, so the date and time shown match where the record will be used.</li>
+      </ul>
+      <h3>Why save emails as PDF?</h3>
+      <p>Emails are often evidence: agreements, complaints, confirmations, instructions. A PDF is a stable copy you can file, print, attach to a claim or add to a bundle with <a href="/en/tools/merge-pdf/">Merge PDF</a>. Email often contains personal details, so it's converted on your device rather than on a server.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Save the email', description: 'In your mail app, save or drag the message out as an .eml or .msg file.' },
+      { step: 2, title: 'Add it here', description: 'Drop the file onto the page.' },
+      { step: 3, title: 'Choose options', description: 'Include CC/BCC, embed or list attachments, and set the timezone.' },
+      { step: 4, title: 'Convert', description: 'Download the PDF.' },
+    ],
+    useCases: [
+      { title: 'Evidence for disputes', description: 'Keep a printable record of agreements and complaints.', icon: 'scale' },
+      { title: 'Record keeping', description: 'File order confirmations and instructions with other documents.', icon: 'archive' },
+      { title: 'Case bundles', description: 'Add email correspondence to a PDF bundle in date order.', icon: 'layers' },
+    ],
+    faq: [
+      { question: 'How do I get an .eml or .msg file?', answer: 'Most mail apps let you save a message or drag it to your desktop. Desktop Outlook saves .msg; most others save .eml.' },
+      { question: 'Are attachments included?', answer: 'You can embed them inside the PDF, or just list their names.' },
+      { question: 'Why does the time look wrong?', answer: 'Set the timezone option to the one you want dates shown in.' },
+    ],
+  },
+
+  'cbz-to-pdf': {
+    title: 'CBZ to PDF',
+    seoTitle: 'CBZ to PDF: Convert Comic Book Archives to PDF',
+    metaDescription: 'Convert .cbz comic archives to PDF for reading or printing on any device. Keep page proportions and choose image quality. Free and private.',
+    keywords: ['cbz to pdf', 'convert cbz to pdf', 'comic to pdf', 'cbz converter', 'manga cbz to pdf'],
+    description: `
+      <p>A CBZ file is a ZIP archive of comic pages. Comic reader apps open them happily, but many devices, printers and general reading apps don't. CBZ to PDF turns the archive into a PDF with one page per image, in reading order.</p>
+      <h3>Options</h3>
+      <ul>
+        <li><strong>Page size</strong>: keep each page at its image size, or use a standard size for printing.</li>
+        <li><strong>Preserve aspect ratio</strong> so artwork isn't stretched.</li>
+        <li><strong>Image quality</strong> to balance sharpness and file size.</li>
+      </ul>
+      <p>Comic archives are large, and converting locally avoids a long upload. For the opposite direction, with series metadata and right-to-left reading for manga, use <a href="/en/tools/pdf-to-cbz/">PDF to CBZ</a>. Our guide covers <a href="/en/blog/pdf-to-cbz-for-comic-readers/">both directions in detail</a>.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the CBZ', description: 'Drop a .cbz file onto the page.' },
+      { step: 2, title: 'Choose page size and quality', description: 'Keep the original size or pick a standard one.' },
+      { step: 3, title: 'Convert', description: 'Download the PDF.' },
+    ],
+    useCases: [
+      { title: 'Reading anywhere', description: 'Open comics on devices without a comic reader app.', icon: 'tablet' },
+      { title: 'Printing', description: 'Print pages of your own comics on standard paper.', icon: 'printer' },
+      { title: 'Sharing your work', description: 'Send artists\' portfolios or webcomic chapters as a single PDF.', icon: 'image' },
+    ],
+    faq: [
+      { question: 'Is the page order kept?', answer: 'Yes. Pages follow the order of the images in the archive.' },
+      { question: 'What about CBR files?', answer: 'This tool accepts CBZ. A CBR can usually be extracted and re-zipped as CBZ first.' },
+      { question: 'Will the artwork be stretched?', answer: 'Not with "Preserve aspect ratio" on.' },
+    ],
+  },
+
+  'tiff-to-pdf': {
+    title: 'TIFF to PDF',
+    seoTitle: 'TIFF to PDF: Convert Scans and Faxes, Including Multi-page TIFFs',
+    metaDescription: 'Convert TIFF and TIF images from scanners and fax software into PDF. Combine several into one file, choose page size. Free and private.',
+    keywords: ['tiff to pdf', 'tif to pdf', 'convert tiff to pdf', 'multi page tiff to pdf', 'fax tiff to pdf'],
+    description: `
+      <p>TIFF is the classic format of scanners, fax software and professional imaging. It's high quality, but most people can't open a .tif attachment easily, and upload forms want PDF. TIFF to PDF converts TIFF and TIF images into a PDF in the order you choose.</p>
+      <h3>Options</h3>
+      <p>Fit each page to its image, or place images on A4 or Letter pages with margins, choosing whether they fit, fill or keep their original size. Add several TIFFs to combine them into one document, or split the output into several PDFs.</p>
+      <h3>Good to know</h3>
+      <ul>
+        <li>Scanned TIFFs are large. Use <a href="/en/tools/compress-pdf/">Compress PDF</a> for email or upload limits.</li>
+        <li>To make scanned text searchable, run <a href="/en/tools/ocr-pdf/">OCR PDF</a> on the result.</li>
+        <li>Need TIFF out of a PDF instead? Use <a href="/en/tools/pdf-to-tiff/">PDF to TIFF</a>.</li>
+      </ul>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add TIFF files', description: 'Drop .tif or .tiff files onto the page.' },
+      { step: 2, title: 'Order them', description: 'Drag them into the order you want.' },
+      { step: 3, title: 'Choose layout', description: 'Set page size, orientation, margins and fit mode.' },
+      { step: 4, title: 'Convert', description: 'Download the PDF.' },
+    ],
+    useCases: [
+      { title: 'Scanner output', description: 'Turn scans saved as TIFF into a PDF you can email.', icon: 'scan' },
+      { title: 'Faxes', description: 'Convert received fax images into a normal document.', icon: 'printer' },
+      { title: 'Archive images', description: 'Package high-quality archive images into one PDF for sharing.', icon: 'archive' },
+    ],
+    faq: [
+      { question: 'Can I combine several TIFFs?', answer: 'Yes. Add them all and they become pages of one PDF.' },
+      { question: 'Why is the PDF so large?', answer: 'TIFF scans are high resolution. Compress the PDF if needed.' },
+      { question: 'Is the text searchable?', answer: 'Not until you run OCR PDF on the result.' },
+    ],
+  },
+
+  'webp-to-pdf': {
+    title: 'WebP to PDF',
+    seoTitle: 'WebP to PDF: Convert Web Images to PDF',
+    metaDescription: 'Convert WebP images saved from websites into a PDF. Combine several, reorder pages, pick page size. Free, private, works in any browser.',
+    keywords: ['webp to pdf', 'convert webp to pdf', 'webp image to pdf', 'combine webp into pdf'],
+    description: `
+      <p>WebP is the image format many websites now use because it's small and sharp. When you save an image from a web page, it often arrives as .webp, which some apps, printers and upload forms don't accept. WebP to PDF turns those images into a standard PDF.</p>
+      <p>Add several WebP images to combine them into one document, drag them into order, and choose the page size, orientation, margins and how each image fits the page. You can also split the output into several PDFs.</p>
+      <p>For a mix of WebP, JPG, PNG and other formats in one PDF, use <a href="/en/tools/image-to-pdf/">Image to PDF</a>. To go the other way, <a href="/en/tools/pdf-to-webp/">PDF to WebP</a> saves pages as WebP images.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add WebP images', description: 'Drop .webp files onto the page.' },
+      { step: 2, title: 'Arrange', description: 'Drag the images into order.' },
+      { step: 3, title: 'Choose layout', description: 'Set page size, margins and fit mode.' },
+      { step: 4, title: 'Convert', description: 'Download the PDF.' },
+    ],
+    useCases: [
+      { title: 'Saving web content', description: 'Keep images saved from websites as a printable document.', icon: 'globe' },
+      { title: 'Product research', description: 'Collect product images into one PDF to compare or share.', icon: 'image' },
+      { title: 'Upload forms', description: 'Submit images to forms that only take PDF.', icon: 'file-check' },
+    ],
+    faq: [
+      { question: 'Why are images from websites WebP?', answer: 'Websites use WebP because it is smaller than JPG and PNG at similar quality.' },
+      { question: 'Will quality be lost?', answer: 'Images are placed in the PDF at their original resolution.' },
+      { question: 'Can I mix WebP with other formats?', answer: 'Use Image to PDF for mixed formats.' },
+    ],
+  },
+
+  'svg-to-pdf': {
+    title: 'SVG to PDF',
+    seoTitle: 'SVG to PDF: Convert Vector Graphics, Logos and Diagrams',
+    metaDescription: 'Convert SVG logos, icons and diagrams into PDF pages. Choose export quality for crisp output. Free, private, in your browser.',
+    keywords: ['svg to pdf', 'convert svg to pdf', 'svg logo to pdf', 'vector to pdf', 'svg diagram to pdf'],
+    description: `
+      <p>SVG files are vector drawings: logos, icons, charts and diagrams that can scale to any size. SVG to PDF places them on PDF pages so you can print them, send them to someone who can't open SVG, or include them in a document bundle.</p>
+      <h3>Export quality</h3>
+      <p>SVGs are rendered at the quality you choose, from 1× to 4×. Higher settings give sharper results for print and large displays, at a larger file size. For a logo on a printed page, choose High or Very High.</p>
+      <h3>Good to know</h3>
+      <ul>
+        <li>Add several SVGs to combine them into one PDF, and drag to reorder.</li>
+        <li>Fonts used in an SVG must be available for text to render as intended; converting text to paths in your design app beforehand avoids surprises.</li>
+        <li>To get vector graphics back out of a PDF, see <a href="/en/tools/pdf-to-svg/">PDF to SVG</a> and <a href="/en/tools/vector-extractor/">Vector Extractor</a>.</li>
+      </ul>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add SVG files', description: 'Drop .svg files onto the page.' },
+      { step: 2, title: 'Choose quality', description: 'Pick an export quality; higher is sharper.' },
+      { step: 3, title: 'Set page layout', description: 'Choose page size, margins and fit mode.' },
+      { step: 4, title: 'Convert', description: 'Download the PDF.' },
+    ],
+    useCases: [
+      { title: 'Logo proofs', description: 'Send a client a PDF proof of logo designs.', icon: 'palette' },
+      { title: 'Diagrams', description: 'Print architecture or flow diagrams exported as SVG.', icon: 'layout' },
+      { title: 'Icon sheets', description: 'Combine a set of icons into one PDF for review.', icon: 'grid' },
+    ],
+    faq: [
+      { question: 'Which quality should I pick?', answer: 'Medium for screen viewing, High or Very High for print.' },
+      { question: 'My text looks different. Why?', answer: 'The SVG uses a font that is not available. Convert text to outlines in your design app before exporting.' },
+      { question: 'Can I combine several SVGs?', answer: 'Yes. Each becomes a page.' },
+    ],
+  },
+
+  'pdf-to-tiff': {
+    title: 'PDF to TIFF',
+    seoTitle: 'PDF to TIFF: High-quality Images for Print, Fax and Archives',
+    metaDescription: 'Convert PDF pages to TIFF in colour, greyscale or black and white. Choose DPI and compression. Free and private, in your browser.',
+    keywords: ['pdf to tiff', 'convert pdf to tif', 'pdf to tiff high resolution', 'pdf to black and white tiff', 'pdf to fax tiff'],
+    description: `
+      <p>Some systems still want TIFF: document management and archive systems, fax services, professional print workflows and certain government portals. PDF to TIFF renders the pages of a PDF as TIFF images.</p>
+      <h3>Options</h3>
+      <ul>
+        <li><strong>Colour mode</strong>: full colour, greyscale, or monochrome (pure black and white, the smallest files and the usual choice for fax and text-only archives).</li>
+        <li><strong>Resolution</strong>: 150 DPI for screen use, 300 DPI for print and archive, higher for fine detail.</li>
+        <li><strong>Compression</strong>: PackBits lossless compression keeps every pixel while reducing size, or none for maximum compatibility.</li>
+      </ul>
+      <p>For everyday sharing, <a href="/en/tools/pdf-to-jpg/">JPG</a> or <a href="/en/tools/pdf-to-png/">PNG</a> make much smaller files. Choose TIFF when the system you're sending to requires it.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the PDF onto the page.' },
+      { step: 2, title: 'Choose colour mode', description: 'Colour, greyscale or monochrome.' },
+      { step: 3, title: 'Set DPI and compression', description: 'Pick a resolution and PackBits or no compression.' },
+      { step: 4, title: 'Convert and download', description: 'Save the TIFF output.' },
+    ],
+    useCases: [
+      { title: 'Archive systems', description: 'Supply documents in the TIFF format many records systems require.', icon: 'archive' },
+      { title: 'Fax services', description: 'Prepare black-and-white TIFFs for fax transmission.', icon: 'printer' },
+      { title: 'Print workflows', description: 'Deliver lossless page images to a print shop.', icon: 'award' },
+    ],
+    faq: [
+      { question: 'Which colour mode is smallest?', answer: 'Monochrome. It suits text documents and faxes.' },
+      { question: 'Is PackBits compression lossy?', answer: 'No. It is lossless; every pixel is kept.' },
+      { question: 'What DPI do archives use?', answer: '300 DPI is the most common requirement. Check the system you are sending to.' },
+    ],
+  },
+
+  'pdf-to-svg': {
+    title: 'PDF to SVG',
+    seoTitle: 'PDF to SVG: Convert PDF Pages to Scalable Vector Graphics',
+    metaDescription: 'Convert PDF pages to SVG files you can open in design tools and on the web. Choose pages and resolution, download as ZIP. Free and private.',
+    keywords: ['pdf to svg', 'convert pdf to svg', 'pdf page to svg', 'pdf to vector', 'pdf to svg online free'],
+    description: `
+      <p>PDF to SVG converts PDF pages into SVG files, the vector format used by web browsers and design software. Each page becomes its own SVG you can open in a vector editor, embed in a web page, or scale up without pixelation where the content is vector.</p>
+      <p>Choose a page range and a resolution (which applies to any raster images on the page), preview the results, then download individual SVGs or all of them as a ZIP.</p>
+      <h3>Good to know</h3>
+      <ul>
+        <li>Vector content such as text, lines and shapes stays sharp at any size. Photos inside the PDF remain bitmaps.</li>
+        <li>Complex pages can produce large SVG files.</li>
+        <li>To pull just the vector drawings off a page, try <a href="/en/tools/vector-extractor/">Vector Extractor</a>.</li>
+      </ul>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the PDF onto the page.' },
+      { step: 2, title: 'Choose pages and resolution', description: 'Enter a page range or leave it empty for all pages.' },
+      { step: 3, title: 'Convert', description: 'Click Convert to SVG and preview the results.' },
+      { step: 4, title: 'Download', description: 'Save individual SVGs or a ZIP.' },
+    ],
+    useCases: [
+      { title: 'Web graphics', description: 'Put a diagram from a PDF on a web page at full sharpness.', icon: 'globe' },
+      { title: 'Design work', description: 'Edit a PDF illustration in a vector design app.', icon: 'palette' },
+      { title: 'Large-format output', description: 'Scale up vector artwork without pixelation.', icon: 'ruler' },
+    ],
+    faq: [
+      { question: 'Will photos become vectors?', answer: 'No. Photos stay as images inside the SVG; text and shapes stay vector.' },
+      { question: 'Why is my SVG file large?', answer: 'Pages with lots of detail or embedded images produce large SVGs.' },
+      { question: 'Can I convert only some pages?', answer: 'Yes. Enter a page range.' },
+    ],
+  },
+
+  'pdf-to-markdown': {
+    title: 'PDF to Markdown',
+    seoTitle: 'PDF to Markdown: Extract PDF Text as Clean Markdown',
+    metaDescription: 'Convert a PDF to Markdown text for notes, wikis and AI tools. Choose pages, keep line breaks, preview before download. Free and private.',
+    keywords: ['pdf to markdown', 'convert pdf to md', 'pdf to text markdown', 'pdf to obsidian', 'pdf to markdown for llm'],
+    description: `
+      <p>PDF to Markdown extracts the text of a PDF as Markdown: plain text with lightweight formatting that note apps, wikis, documentation sites and AI assistants handle well. It's a quick way to get the words out of a PDF into something you can edit, search and reuse.</p>
+      <h3>Options</h3>
+      <ul>
+        <li><strong>Page range</strong>: convert only the pages you need.</li>
+        <li><strong>Page numbers as headers</strong>: mark where each page starts, useful for citations.</li>
+        <li><strong>Preserve line breaks</strong>: keep the PDF's lines as they are, or let paragraphs flow.</li>
+      </ul>
+      <p>Switch between the rendered preview and the Markdown source before downloading.</p>
+      <h3>Good to know</h3>
+      <p>The text has to exist in the PDF: run scans through <a href="/en/tools/ocr-pdf/">OCR PDF</a> first. Heavily designed layouts may need tidying. For an editable document with formatting, <a href="/en/tools/pdf-to-docx/">PDF to Word</a> is the better choice.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the PDF onto the page.' },
+      { step: 2, title: 'Set options', description: 'Choose pages, page-number headers and line-break handling.' },
+      { step: 3, title: 'Convert', description: 'Check the preview and the Markdown source.' },
+      { step: 4, title: 'Download', description: 'Save the .md file.' },
+    ],
+    useCases: [
+      { title: 'Note-taking apps', description: 'Bring papers and reports into a Markdown note system.', icon: 'book-open' },
+      { title: 'Documentation', description: 'Move content from PDF manuals into a wiki or docs site.', icon: 'book' },
+      { title: 'AI assistants', description: 'Give an AI tool clean text instead of a PDF.', icon: 'zap' },
+    ],
+    faq: [
+      { question: 'Does it work on scans?', answer: 'Run OCR PDF first so there is text to extract.' },
+      { question: 'Are images included?', answer: 'The output focuses on text. Use Extract Images to save the pictures separately.' },
+      { question: 'Can I keep track of page numbers?', answer: 'Yes. Turn on "Include page numbers as headers".' },
+    ],
+  },
+
+  'view-metadata': {
+    title: 'View Metadata',
+    seoTitle: 'View PDF Metadata: Author, Dates, Software and More',
+    metaDescription: 'See the hidden properties of a PDF: author, title, creator software, creation and modification dates, PDF version and Fast Web View. Free and private.',
+    keywords: ['view pdf metadata', 'pdf properties', 'check pdf author', 'pdf creation date', 'pdf info viewer'],
+    description: `
+      <p>View Metadata shows what a PDF says about itself behind the scenes: the document properties most readers hide several clicks deep, plus technical details about the file.</p>
+      <h3>What you'll see</h3>
+      <ul>
+        <li><strong>Document properties</strong>: title, author, subject and keywords.</li>
+        <li><strong>Software</strong>: the application that created the document and the one that produced the PDF.</li>
+        <li><strong>Dates</strong>: when it was created and last modified.</li>
+        <li><strong>File information</strong>: page count, file size, PDF version, and whether it's linearized for Fast Web View.</li>
+        <li><strong>Additional metadata</strong> stored in the file.</li>
+      </ul>
+      <p>You can export everything as JSON for records or further checks.</p>
+      <h3>Why check?</h3>
+      <p>Before you send a CV, a report or a contract, it's worth knowing whether it carries someone else's name, an old title or revealing dates. If it does, fix it with <a href="/en/tools/edit-metadata/">Edit Metadata</a> or clear it with <a href="/en/tools/remove-metadata/">Remove Metadata</a>. Read more in <a href="/en/blog/remove-pdf-metadata/">our guide to PDF metadata</a>.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the file onto the page.' },
+      { step: 2, title: 'Read the properties', description: 'Review document properties, dates and file information.' },
+      { step: 3, title: 'Export if needed', description: 'Download everything as JSON.' },
+    ],
+    useCases: [
+      { title: 'Pre-send checks', description: 'Make sure a document does not reveal names or dates you did not intend.', icon: 'eye' },
+      { title: 'Verifying documents', description: 'Check when and with what software a document was produced.', icon: 'search' },
+      { title: 'Web publishing', description: 'Confirm large PDFs are linearized for Fast Web View.', icon: 'globe' },
+    ],
+    faq: [
+      { question: 'Can metadata be trusted?', answer: 'It is a useful clue, but metadata can be edited, so it is not proof on its own.' },
+      { question: 'How do I change the author?', answer: 'Use Edit Metadata.' },
+      { question: 'Is my file uploaded?', answer: 'No. Metadata is read in your browser.' },
+    ],
+  },
+
+  'edit-metadata': {
+    title: 'Edit Metadata',
+    seoTitle: 'Edit PDF Metadata: Change Title, Author, Keywords and Dates',
+    metaDescription: 'Change a PDF\'s title, author, subject, keywords, creator, producer and dates. Fix wrong details before sharing or publishing. Free and private.',
+    keywords: ['edit pdf metadata', 'change pdf author', 'change pdf title', 'pdf properties editor', 'edit pdf keywords'],
+    description: `
+      <p>Edit Metadata lets you set a PDF's document properties: title, author, subject, keywords, creator application, producer, and the creation and modification dates.</p>
+      <h3>Why it matters</h3>
+      <ul>
+        <li><strong>The title shows in browser tabs and search results.</strong> A PDF on your website titled "Microsoft Word - draft_v7" looks careless; a proper title helps people and search engines.</li>
+        <li><strong>The author field is often wrong</strong>, copied from a template or a colleague's computer.</li>
+        <li><strong>Keywords and subject</strong> help document management systems and archive searches.</li>
+      </ul>
+      <p>If you leave the modification date empty, it's set to the current time when you save. Use <a href="/en/tools/view-metadata/">View Metadata</a> to check the result, or <a href="/en/tools/remove-metadata/">Remove Metadata</a> to clear fields instead of changing them.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the file onto the page. Current values are filled in.' },
+      { step: 2, title: 'Edit the fields', description: 'Change title, author, subject, keywords, creator, producer and dates.' },
+      { step: 3, title: 'Save', description: 'Click Save Metadata and download the PDF.' },
+    ],
+    useCases: [
+      { title: 'Website PDFs', description: 'Give published PDFs clear titles for browser tabs and search results.', icon: 'globe' },
+      { title: 'Correct authorship', description: 'Replace a template author with your own name or your company.', icon: 'user' },
+      { title: 'Document management', description: 'Add subjects and keywords so files are easy to find later.', icon: 'database' },
+    ],
+    faq: [
+      { question: 'Does editing metadata change the pages?', answer: 'No. Only the document properties change.' },
+      { question: 'Can I set the creation date?', answer: 'Yes. Both creation and modification dates can be set.' },
+      { question: 'Does the title affect search engines?', answer: 'Search engines may use the PDF title as the result headline, so a clear title helps.' },
+    ],
+  },
+
+  'remove-restrictions': {
+    title: 'Remove Restrictions',
+    seoTitle: 'Remove PDF Restrictions on Printing, Copying and Editing',
+    metaDescription: 'Lift permission restrictions that block printing, copying or editing a PDF you own. Does not crack open passwords. Free, in your browser.',
+    keywords: ['remove pdf restrictions', 'unlock pdf printing', 'enable copy pdf', 'remove owner password', 'pdf permissions remover'],
+    description: `
+      <p>Some PDFs open normally but won't let you print, copy text, or fill in and edit them. That's caused by <strong>permission restrictions</strong> set with an owner password. Remove Restrictions lifts those limits so the document behaves normally.</p>
+      <h3>What it does and doesn't do</h3>
+      <ul>
+        <li><strong>Does</strong>: remove restrictions on printing, copying, editing, commenting and form filling.</li>
+        <li><strong>Doesn't</strong>: remove a password needed to <em>open</em> a PDF. For that, use <a href="/en/tools/decrypt-pdf/">Decrypt PDF</a> with the password.</li>
+      </ul>
+      <p>If you know the owner password, enter it for the most reliable result.</p>
+      <h3>Use it responsibly</h3>
+      <p>Only remove restrictions from documents you own or have permission to modify, such as your own files whose settings you forgot, or forms your organisation locked by mistake. Removing restrictions from copyrighted material without permission may break the law.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the restricted PDF', description: 'Drop the file onto the page.' },
+      { step: 2, title: 'Enter the owner password if known', description: 'Optional, but gives the best result.' },
+      { step: 3, title: 'Remove restrictions', description: 'Click Remove Restrictions and download the unrestricted copy.' },
+    ],
+    useCases: [
+      { title: 'Your own locked files', description: 'Print or edit documents you protected and no longer need restricted.', icon: 'lock' },
+      { title: 'Internal forms', description: 'Fix forms that were locked by mistake so staff can fill them in.', icon: 'clipboard' },
+      { title: 'Accessibility', description: 'Allow screen readers and assistive tools to read a document you have rights to.', icon: 'eye' },
+    ],
+    faq: [
+      { question: 'Can it open a PDF that asks for a password?', answer: 'No. It removes permission restrictions, not open passwords. Use Decrypt PDF with the password.' },
+      { question: 'Do I need the owner password?', answer: 'It is optional, but entering it gives the most reliable result.' },
+      { question: 'Is this legal?', answer: 'Removing restrictions from your own documents is fine. Do not use it on material you do not have rights to modify.' },
+    ],
+  },
+
+  'validate-signature': {
+    title: 'Validate Signature',
+    seoTitle: 'Validate a PDF Digital Signature',
+    metaDescription: 'Check the digital signatures in a PDF: who signed, when, whether the document changed afterwards and whether the certificate is trusted. Free.',
+    keywords: ['validate pdf signature', 'verify digital signature pdf', 'check pdf signature', 'pdf signature validator'],
+    description: `
+      <p>Validate Signature checks the certificate-based digital signatures in a PDF and tells you, for each one, whether it holds up.</p>
+      <h3>What it reports</h3>
+      <ul>
+        <li><strong>Valid or invalid</strong>: whether the signature is intact.</li>
+        <li><strong>Coverage</strong>: whether the signature covers the whole document, or whether content was added after signing.</li>
+        <li><strong>Signer and issuer</strong>: who the certificate belongs to and who issued it.</li>
+        <li><strong>Dates</strong>: when it was signed and the certificate's validity period, with a warning for expired certificates.</li>
+        <li><strong>Trust</strong>: whether the certificate chains to a certificate you trust, and whether it's self-signed.</li>
+      </ul>
+      <p>To check the chain against a specific authority, upload that authority's certificate as a trusted certificate.</p>
+      <h3>Good to know</h3>
+      <p>This checks certificate-based signatures, such as those made with <a href="/en/tools/digital-sign-pdf/">Digital Signature</a>. A signature drawn or typed with <a href="/en/tools/sign-pdf/">Sign PDF</a> is an image, and there's nothing cryptographic to validate.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add the signed PDF', description: 'Drop the file onto the page.' },
+      { step: 2, title: 'Add a trusted certificate (optional)', description: 'Upload a CA certificate to check the chain against it.' },
+      { step: 3, title: 'Review the results', description: 'Check validity, coverage, signer, dates and trust for each signature.' },
+    ],
+    useCases: [
+      { title: 'Receiving contracts', description: 'Confirm a signed agreement has not been altered since signing.', icon: 'file-signature' },
+      { title: 'Official documents', description: 'Check certificates and statements issued with digital signatures.', icon: 'award' },
+      { title: 'Compliance checks', description: 'Verify signatures before filing documents.', icon: 'check-circle' },
+    ],
+    faq: [
+      { question: 'What does "partial coverage" mean?', answer: 'Content was added after the signature was applied. That can be legitimate, such as a second signature, but check what was added.' },
+      { question: 'Why is a valid signature "not trusted"?', answer: 'The certificate does not chain to a certificate you trust. Upload the issuer\'s certificate to check against it.' },
+      { question: 'Can it check a drawn signature?', answer: 'No. Drawn or typed signatures are images with nothing to validate.' },
+    ],
+  },
+
+  'bookmark': {
+    title: 'Edit Bookmarks',
+    seoTitle: 'Edit PDF Bookmarks: Add, Rename, Nest and Reorder',
+    metaDescription: 'Add, edit, nest and reorder bookmarks in a PDF so readers can jump between sections. Import existing bookmarks, style them. Free and private.',
+    keywords: ['edit pdf bookmarks', 'add bookmarks to pdf', 'pdf outline editor', 'create pdf bookmarks', 'pdf navigation'],
+    description: `
+      <p>Bookmarks are the clickable outline in a PDF reader's sidebar. A long document without them is hard to navigate; with them, readers jump straight to the section they need. Edit Bookmarks lets you build or fix that outline.</p>
+      <h3>What you can do</h3>
+      <ul>
+        <li><strong>Load existing bookmarks</strong> from the PDF, then edit them.</li>
+        <li><strong>Add bookmarks</strong> pointing to any page, using the preview to find the right one.</li>
+        <li><strong>Nest bookmarks</strong> as children to make chapters with sections.</li>
+        <li><strong>Reorder</strong> by dragging, or sort by page number.</li>
+        <li><strong>Style</strong> entries with colour, bold or italic to highlight key sections.</li>
+      </ul>
+      <h3>Pairs well with</h3>
+      <p>Once the bookmarks are right, <a href="/en/tools/table-of-contents/">Table of Contents</a> can turn them into a clickable contents page, and <a href="/en/tools/split-pdf/">Split PDF</a> can split the document at each bookmark.</p>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop the file onto the page. Load existing bookmarks if it has any.' },
+      { step: 2, title: 'Build the outline', description: 'Add bookmarks, set their pages, and nest sections under chapters.' },
+      { step: 3, title: 'Arrange and style', description: 'Drag to reorder or sort by page, and set colours and styles.' },
+      { step: 4, title: 'Save', description: 'Click Save Bookmarks and download.' },
+    ],
+    useCases: [
+      { title: 'Long reports', description: 'Let readers jump to each chapter and appendix.', icon: 'book-open' },
+      { title: 'Merged bundles', description: 'Label each document in a bundle so it can be found quickly.', icon: 'layers' },
+      { title: 'Manuals', description: 'Create a nested outline of procedures and sections.', icon: 'book' },
+    ],
+    faq: [
+      { question: 'Can I keep the bookmarks the PDF already has?', answer: 'Yes. Load the existing bookmarks, then edit them.' },
+      { question: 'Can bookmarks be nested?', answer: 'Yes. Add child bookmarks to create sections under chapters.' },
+      { question: 'Will readers see them?', answer: 'Yes, in the bookmarks or outline panel of any mainstream PDF reader.' },
+    ],
+  },
+
+  'table-of-contents': {
+    title: 'Table of Contents',
+    seoTitle: 'Generate a Clickable Table of Contents for a PDF',
+    metaDescription: 'Create a clickable contents page from a PDF\'s bookmarks. Set the title, font and size. Free, private, runs in your browser.',
+    keywords: ['pdf table of contents', 'add toc to pdf', 'generate contents page pdf', 'clickable table of contents pdf'],
+    description: `
+      <p>Table of Contents adds a contents page to the front of a PDF, built from the document's bookmarks. Each entry is clickable and jumps to its page, which helps readers on screen, and the page also works as a normal printed contents list.</p>
+      <h3>Before you start</h3>
+      <p>The contents page is generated from <strong>bookmarks</strong>, so the PDF needs them. Documents exported from word processors with headings usually have bookmarks already. If yours doesn't, create them first with <a href="/en/tools/bookmark/">Edit Bookmarks</a>, or try <a href="/en/tools/bookmarks-auto-generator/">Bookmarks Auto Generator</a>.</p>
+      <h3>Options</h3>
+      <ul>
+        <li><strong>Title</strong> for the contents page, such as "Contents".</li>
+        <li><strong>Font and size</strong> to match the document.</li>
+        <li><strong>Add the contents page to the bookmarks</strong> so readers can return to it.</li>
+      </ul>
+    `,
+    howToUse: [
+      { step: 1, title: 'Add your PDF', description: 'Drop a PDF that has bookmarks.' },
+      { step: 2, title: 'Set the options', description: 'Enter a title and choose font and size.' },
+      { step: 3, title: 'Generate', description: 'Create the contents page and download the PDF.' },
+    ],
+    useCases: [
+      { title: 'Theses and reports', description: 'Add a contents page that links to each chapter.', icon: 'graduation-cap' },
+      { title: 'Merged bundles', description: 'List every document in a bundle on the first page.', icon: 'layers' },
+      { title: 'Manuals', description: 'Give long manuals a navigable front page.', icon: 'book' },
+    ],
+    faq: [
+      { question: 'Why does it say my PDF has no bookmarks?', answer: 'The contents page is built from bookmarks. Add them with Edit Bookmarks first.' },
+      { question: 'Are the entries clickable?', answer: 'Yes. Each entry links to its page.' },
+      { question: 'Can I change the title?', answer: 'Yes. Enter any title for the contents page.' },
+    ],
+  },
 };
