@@ -1,6 +1,6 @@
 ---
-title: Best Free PDF Merger of 2027 - Combine PDFs, Images and Office Files
-description: Combine PDFs, photos, Word, Excel and PowerPoint files into one PDF for free in 2027. What a good PDF merger should do, and how to do it privately.
+title: Best Free PDF Merger - Combine PDFs, Images and Office Files
+description: Combine PDFs, photos, Word, Excel and PowerPoint files into one PDF for free. What a good PDF merger should do, and how to do it privately.
 date: 2026-11-18
 updated: 2026-11-30
 tools: [merge-pdf, pdf-multi-tool, compress-pdf, page-numbers]
@@ -8,9 +8,9 @@ tools: [merge-pdf, pdf-multi-tool, compress-pdf, page-numbers]
 
 Job applications, insurance claims, visa paperwork, expense reports: they all end the same way. "Please send everything as one PDF." And "everything" is rarely just PDFs. It's a PDF form, two photos of receipts, a Word letter and a spreadsheet.
 
-Here's what to expect from a PDF merger in 2027, and how to combine any mix of files for free with [PDFCharger's Merge PDF](/en/tools/merge-pdf/).
+Here's what to expect from a PDF merger, and how to combine any mix of files for free with [PDFCharger's Merge PDF](/en/tools/merge-pdf/).
 
-## What the best free PDF merger should do in 2027
+## What the best free PDF merger should do
 
 ### Combine more than just PDFs
 
@@ -98,4 +98,4 @@ The same pattern works for visa applications, insurance claims and university ad
 
 ## The short version
 
-The best free PDF merger in 2027 combines whatever you've got (PDFs, photos, Word, Excel and PowerPoint files) into one tidy PDF, without uploading your documents or asking you to sign up. That's exactly what [PDFCharger's Merge PDF](/en/tools/merge-pdf/) does.
+The best free PDF merger combines whatever you've got (PDFs, photos, Word, Excel and PowerPoint files) into one tidy PDF, without uploading your documents or asking you to sign up. That's exactly what [PDFCharger's Merge PDF](/en/tools/merge-pdf/) does.

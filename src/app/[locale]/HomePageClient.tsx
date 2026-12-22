@@ -29,9 +29,19 @@ import { setPendingFiles } from '@/lib/pending-files';
 import { locales, type Locale } from '@/lib/i18n/config';
 import type { Tool, ToolCategory } from '@/types/tool';
 
+export interface LatestGuide {
+  href: string;
+  title: string;
+  description: string;
+  /** Already formatted for the page's locale */
+  date: string;
+}
+
 interface HomePageClientProps {
   locale: Locale;
   localizedToolContent?: Record<string, { title: string; description: string }>;
+  latestGuides?: LatestGuide[];
+  guideStrings?: { title: string; subtitle: string; readGuide: string; allGuides: string };
 }
 
 /** Curated grid for the "All" tab, in iLovePDF's order of importance */
@@ -66,7 +76,7 @@ function formatBytes(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export default function HomePageClient({ locale, localizedToolContent = {} }: HomePageClientProps) {
+export default function HomePageClient({ locale, localizedToolContent = {}, latestGuides = [], guideStrings }: HomePageClientProps) {
   const t = useTranslations();
   const router = useRouter();
   const allTools = getAllTools();
@@ -346,6 +356,41 @@ export default function HomePageClient({ locale, localizedToolContent = {} }: Ho
             </div>
           </div>
         </section>
+
+        {/* ============ LATEST GUIDES ============ */}
+        {latestGuides.length > 0 && guideStrings && (
+          <section className="py-16" aria-labelledby="guides-heading">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
+              <div className="mb-10 text-center">
+                <h2 id="guides-heading" className="font-display mb-3 text-3xl font-extrabold sm:text-4xl">
+                  {guideStrings.title}
+                </h2>
+                <p className="mx-auto max-w-2xl text-[hsl(var(--color-muted-foreground))]">{guideStrings.subtitle}</p>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {latestGuides.map((guide) => (
+                  <Link
+                    key={guide.href}
+                    href={guide.href}
+                    className="pc-card group flex flex-col rounded-2xl p-6 transition-colors hover:border-[hsl(var(--color-primary)/0.5)]"
+                  >
+                    <p className="mb-2 text-xs text-[hsl(var(--color-muted-foreground))]">{guide.date}</p>
+                    <h3 className="font-display mb-2 text-lg font-bold group-hover:text-[hsl(var(--color-primary))]">{guide.title}</h3>
+                    <p className="mb-4 flex-1 text-sm text-[hsl(var(--color-muted-foreground))]">{guide.description}</p>
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-[hsl(var(--color-primary))]">
+                      {guideStrings.readGuide} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+              <div className="mt-8 text-center">
+                <Link href={`/${locale}/blog/`} className="inline-flex items-center gap-1 font-semibold text-[hsl(var(--color-primary))] hover:underline">
+                  {guideStrings.allGuides} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* ============ HOW IT WORKS ============ */}
         <section className="py-20" aria-labelledby="how-heading">

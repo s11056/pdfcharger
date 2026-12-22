@@ -8,7 +8,9 @@
  * and is still linked; it just carries `noindex, follow`.
  *
  * - A locale goes in INDEXED_LOCALES once its tool pages have original copy.
- *   Blog posts are indexed in every locale they are translated into.
+ * - A locale goes in INDEXED_BLOG_LOCALES once a fluent speaker has reviewed
+ *   its post translations. Unreviewed machine translations count as thin,
+ *   duplicate content, so they stay readable but noindex.
  * - An English tool page is indexed once it has an entry in
  *   src/config/tool-content/en-original.ts.
  */
@@ -18,6 +20,8 @@ import { toolContentEnOriginal } from '@/config/tool-content/en-original';
 
 export const INDEXED_LOCALES: readonly Locale[] = ['en'];
 
+export const INDEXED_BLOG_LOCALES: readonly Locale[] = ['en'];
+
 /**
  * Set to false to index every English tool page again, rewritten or not
  */
@@ -25,6 +29,10 @@ export const NOINDEX_TOOLS_WITHOUT_ORIGINAL_CONTENT = true;
 
 export function isLocaleIndexed(locale: Locale): boolean {
   return INDEXED_LOCALES.includes(locale);
+}
+
+export function isBlogLocaleIndexed(locale: Locale): boolean {
+  return INDEXED_BLOG_LOCALES.includes(locale);
 }
 
 export function hasOriginalToolContent(toolId: string): boolean {

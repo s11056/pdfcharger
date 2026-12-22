@@ -3,7 +3,12 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { locales, type Locale } from '@/lib/i18n/config';
 import { generateHomeMetadata, generateWebSiteSchema, generateOrganizationSchema, generateWebApplicationSchema } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
-import HomePageClient from './HomePageClient';
+import { getAllPosts } from '@/lib/blog/posts';
+import { getBlogStrings } from '@/lib/blog/i18n';
+import { formatPostDate } from './blog/format';
+import HomePageClient, { type LatestGuide } from './HomePageClient';
+
+const LATEST_GUIDES_COUNT = 6;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -48,6 +53,17 @@ export default async function HomePage({ params }: HomePageProps) {
     return acc;
   }, {} as Record<string, { title: string; description: string }>);
 
+  // Newest guides: this locale's translations first, then English posts
+  const translated = validLocale === 'en' ? [] : getAllPosts(validLocale);
+  const english = getAllPosts('en').filter((post) => !translated.some((t) => t.slug === post.slug));
+  const latestGuides: LatestGuide[] = [...translated, ...english].slice(0, LATEST_GUIDES_COUNT).map((post) => ({
+    href: `/${post.locale}/blog/${post.slug}/`,
+    title: post.title,
+    description: post.description,
+    date: formatPostDate(post.updated || post.date, validLocale),
+  }));
+  const blogStrings = getBlogStrings(validLocale);
+
   return (
     <>
       <JsonLd data={[
@@ -55,7 +71,12 @@ export default async function HomePage({ params }: HomePageProps) {
         generateOrganizationSchema(),
         generateWebApplicationSchema(),
       ]} />
-      <HomePageClient locale={locale as Locale} localizedToolContent={localizedToolContent} />
+      <HomePageClient
+        locale={locale as Locale}
+        localizedToolContent={localizedToolContent}
+        latestGuides={latestGuides}
+        guideStrings={{ title: blogStrings.title, subtitle: blogStrings.subtitle, readGuide: blogStrings.readGuide, allGuides: blogStrings.allGuides }}
+      />
     </>
   );
 }

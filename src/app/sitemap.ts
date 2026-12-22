@@ -12,7 +12,7 @@ import { getAllTools } from '@/config/tools';
 import { COMPRESS_PRESETS } from '@/config/compress-presets';
 import { TOOL_CATEGORIES } from '@/types/tool';
 import { getAllPosts, getBlogLocales } from '@/lib/blog/posts';
-import { INDEXED_LOCALES, isToolIndexed } from '@/config/indexing';
+import { INDEXED_LOCALES, isBlogLocaleIndexed, isToolIndexed } from '@/config/indexing';
 
 // Required for static export
 export const dynamic = 'force-static';
@@ -47,8 +47,6 @@ const STATIC_PAGES = [
   { path: '/faq', priority: PRIORITY.static, changeFrequency: CHANGE_FREQUENCY.static },
   { path: '/privacy', priority: PRIORITY.static, changeFrequency: CHANGE_FREQUENCY.static },
   { path: '/contact', priority: PRIORITY.static, changeFrequency: CHANGE_FREQUENCY.static },
-  { path: '/studio', priority: PRIORITY.toolPage, changeFrequency: CHANGE_FREQUENCY.toolPage },
-  { path: '/workflow', priority: PRIORITY.toolPage, changeFrequency: CHANGE_FREQUENCY.toolPage },
 ];
 
 /**
@@ -89,7 +87,7 @@ function generateLocaleEntries(locale: Locale, lastModified: Date): MetadataRout
   }
 
   // "Compress PDF to <size>" landing pages
-  for (const preset of COMPRESS_PRESETS) {
+  for (const preset of COMPRESS_PRESETS.filter((p) => p.indexed)) {
     entries.push({
       url: `${siteConfig.url}/${locale}/compress-pdf-to/${preset.slug}/`,
       lastModified,
@@ -114,8 +112,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     allEntries.push(...localeEntries);
   }
 
-  // Blog: English plus translated posts; use each post's own date so lastmod reflects real changes
-  for (const locale of getBlogLocales()) {
+  // Blog: posts in reviewed locales; use each post's own date so lastmod reflects real changes
+  for (const locale of getBlogLocales().filter(isBlogLocaleIndexed)) {
     const posts = getAllPosts(locale);
     if (posts.length === 0) continue;
     allEntries.push({
@@ -144,6 +142,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 export function getSitemapUrlCount(): number {
   return INDEXED_LOCALES.reduce((count, locale) => {
     const toolPagesCount = getAllTools().filter((tool) => isToolIndexed(locale, tool.id)).length;
-    return count + STATIC_PAGES.length + toolPagesCount + TOOL_CATEGORIES.length + COMPRESS_PRESETS.length;
+    return count + STATIC_PAGES.length + toolPagesCount + TOOL_CATEGORIES.length + COMPRESS_PRESETS.filter((p) => p.indexed).length;
   }, 0);
 }

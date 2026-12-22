@@ -46,6 +46,17 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
 
+# Embedded apps and viewers loaded inside tool pages. They have no text of
+# their own, so keep them out of search results.
+/direct-pdf-editor/*
+  X-Robots-Tag: noindex
+
+/pdfjs-viewer/*
+  X-Robots-Tag: noindex
+
+/pdfjs-annotation-viewer/*
+  X-Robots-Tag: noindex
+
 # HTML pages - no cache, always revalidate
 /*.html
   Cache-Control: public, max-age=0, must-revalidate

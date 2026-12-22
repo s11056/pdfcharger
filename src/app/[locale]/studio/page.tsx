@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: StudioPageProps): Promise<Met
   return generateBaseMetadata({
     locale: validLocale,
     path: '/studio',
+    // App workspace with almost no text of its own; the tool pages carry the explanations
+    noIndex: true,
     title: isZh ? 'PDFCharger Studio - 紧凑一体化 PDF 编辑工作台' : 'PDFCharger Studio - All-in-One Compact PDF Editor Workspace',
     description: isZh
       ? '全新紧凑单视窗工作台：集中查看、就地链式编辑、旋转、水印、压缩与统一导出，无需反复上传跳转。'

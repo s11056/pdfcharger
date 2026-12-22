@@ -10,7 +10,7 @@ import { siteConfig } from '@/config/site';
 import { type Locale, localeConfig, locales } from '@/lib/i18n/config';
 import type { Tool, ToolContent } from '@/types/tool';
 import { getBasePath } from '@/lib/utils/path';
-import { INDEXED_LOCALES, isLocaleIndexed, isToolIndexed } from '@/config/indexing';
+import { INDEXED_LOCALES, isBlogLocaleIndexed, isLocaleIndexed, isToolIndexed } from '@/config/indexing';
 
 const INDEX_ROBOTS: Metadata['robots'] = {
   index: true,
@@ -214,7 +214,7 @@ export function generateToolsListMetadata(locale: Locale, translations?: { title
     locale,
     path: '/tools',
     title: translations?.title || 'All PDF Tools',
-    description: translations?.description || 'Browse all 67+ professional PDF tools. Merge, split, compress, convert, edit, and secure your PDF files for free.',
+    description: translations?.description || 'Browse all 130+ free PDF tools. Merge, split, compress, convert, edit and secure PDF files in your browser.',
     keywords: ['PDF tools', 'all PDF tools', 'PDF editor', 'PDF converter', 'PDF merger', 'PDF splitter'],
   });
 }
@@ -273,8 +273,8 @@ export function generateContactMetadata(locale: Locale, translations?: { title: 
 
 /**
  * Generate metadata for blog pages.
- * Posts are translated individually, so hreflang lists only the locales a
- * page actually exists in (plus x-default pointing to English).
+ * Posts are translated individually, so hreflang lists only the indexed
+ * locales a page actually exists in (plus x-default pointing to English).
  */
 export function generateBlogMetadata(options: {
   locale: Locale;
@@ -289,15 +289,14 @@ export function generateBlogMetadata(options: {
   const { locale, availableLocales, path, title, description, publishedTime, modifiedTime } = options;
   const base = generateBaseMetadata({ locale, path, title, description, keywords: ['PDF guide', 'how to'] });
   const languages: Record<string, string> = {};
-  for (const available of availableLocales) {
+  for (const available of availableLocales.filter(isBlogLocaleIndexed)) {
     languages[available] = getCanonicalUrl(available, path);
   }
   if (availableLocales.includes('en')) languages['x-default'] = getCanonicalUrl('en', path);
 
-  // Blog posts are translated by hand, so every locale they exist in is indexed
   return {
     ...base,
-    robots: INDEX_ROBOTS,
+    robots: isBlogLocaleIndexed(locale) ? INDEX_ROBOTS : NOINDEX_ROBOTS,
     alternates: {
       canonical: getCanonicalUrl(locale, path),
       languages,

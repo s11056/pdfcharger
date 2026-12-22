@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { Suspense, useState, useMemo, useCallback, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { Search, X, Star, LayoutGrid } from 'lucide-react';
@@ -22,22 +22,30 @@ interface ToolsPageClientProps {
   localizedToolContent?: Record<string, { title: string; description: string }>;
 }
 
+/**
+ * Applies ?q= and ?category= from the URL. Kept in its own Suspense boundary so
+ * the static export still renders the full tool list for crawlers.
+ */
+function SearchParamsSync({ onChange }: { onChange: (query: string, category: CategoryFilter) => void }) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    onChange(searchParams.get('q') || '', (searchParams.get('category') as CategoryFilter) || 'all');
+  }, [searchParams, onChange]);
+  return null;
+}
+
 export default function ToolsPageClient({ locale, localizedToolContent }: ToolsPageClientProps) {
   const t = useTranslations();
-  const searchParams = useSearchParams();
   const allTools = getAllTools();
   const { favorites, isLoaded: favoritesLoaded, favoritesCount } = useFavorites();
 
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
-  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>(
-    (searchParams.get('category') as CategoryFilter) || 'all'
-  );
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('all');
 
-  // Sync state with URL params when they change
-  useEffect(() => {
-    setSelectedCategory((searchParams.get('category') as CategoryFilter) || 'all');
-    setSearchQuery(searchParams.get('q') || '');
-  }, [searchParams]);
+  const handleSearchParams = useCallback((query: string, category: CategoryFilter) => {
+    setSearchQuery(query);
+    setSelectedCategory(category);
+  }, []);
 
   const filteredTools = useMemo(() => {
     let tools = allTools;
@@ -77,6 +85,9 @@ export default function ToolsPageClient({ locale, localizedToolContent }: ToolsP
   return (
     <div className="flex min-h-screen flex-col bg-[hsl(var(--color-background))]">
       <Header locale={locale} />
+      <Suspense fallback={null}>
+        <SearchParamsSync onChange={handleSearchParams} />
+      </Suspense>
 
       <main id="main-content" className="flex-1" tabIndex={-1}>
         <section className="pc-hero-wash pb-12 pt-32">

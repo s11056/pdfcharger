@@ -14,11 +14,16 @@ export interface CompressPreset {
   slug: string;
   /** Target size in KB */
   kb: number;
+  /**
+   * Whether search engines may index the page. The pages share one template
+   * with only the size changed, so only one is indexed to avoid near-duplicates.
+   */
+  indexed?: boolean;
 }
 
 export const COMPRESS_PRESETS: CompressPreset[] = [
   { slug: '50kb', kb: 50 },
-  { slug: '100kb', kb: 100 },
+  { slug: '100kb', kb: 100, indexed: true },
   { slug: '200kb', kb: 200 },
   { slug: '300kb', kb: 300 },
   { slug: '500kb', kb: 500 },

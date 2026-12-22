@@ -4,3 +4,7 @@
 # Users can still switch language via the UI after landing on /en.
 /  /en/  301
 /favicon.ico  /favicon.svg  301
+
+# Renamed from a dated "of 2027" listicle; its unreviewed translations were removed
+/:lang/blog/best-free-pdf-editor-2027/  /en/blog/how-to-choose-a-free-pdf-editor/  301
+/:lang/blog/best-free-pdf-editor-2027  /en/blog/how-to-choose-a-free-pdf-editor/  301

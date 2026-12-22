@@ -341,7 +341,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                       ))}
                       {list.length > MEGA_PER_CATEGORY && (
                         <Link
-                          href={`/${locale}/tools?category=${cat}`}
+                          href={`/${locale}/tools/category/${cat}/`}
                           onClick={closeMenus}
                           className="mt-1 block px-2 text-xs font-semibold text-[hsl(var(--color-primary))] hover:underline"
                         >

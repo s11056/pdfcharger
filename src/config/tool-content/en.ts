@@ -3032,27 +3032,28 @@ export const toolContentEn: Record<string, ToolContent> = {
   },
   'batch-watermark-remover': {
     title: 'Batch Remove Watermarks',
-    metaDescription: 'Physically scrub watermark strings and XObject images from the PDF content stream without messing up layouts.',
-    keywords: ['remove watermark', 'pdf watermark eraser', 'content stream purge', 'batch watermark cleaning', 'remove draft watermark'],
+    metaDescription: 'Remove your own "Draft" or "Confidential" watermark text and background images from PDFs you created or have the right to edit.',
+    keywords: ['remove draft watermark', 'remove confidential watermark', 'pdf watermark cleanup', 'batch watermark cleaning'],
     description: `
-      <p>The Batch Watermark Remover is a state-of-the-art PDF sanitizer that physically cleanses documents.</p>
-      <p>Generic watermark removers usually just overlay white blocks or distort document spacing. This tool utilizes a robust <strong>Content Stream Purge</strong> technique.</p>
-      <p>It parses the low-level rendering operators of each page, identifies specific watermark string commands (e.g. "Confidential", "DRAFT") or background image objects, and physically deletes or overwrites them. The watermarks disappear completely, preserving the original formatting and vector quality.</p>
+      <p>Batch Remove Watermarks takes out watermark text, such as "DRAFT" or "Confidential", and background images that were added to your own PDFs, for example when a draft becomes the final version.</p>
+      <p>Instead of covering the watermark with a white box, it removes the drawing commands for the text or image you name from each page, so the rest of the layout is left as it was.</p>
+      <p><strong>Only use it on documents you created or have the right to change.</strong> Don't use it to remove a watermark, logo or copyright notice that someone else added to protect their work.</p>
+      <p>It works on watermarks stored as text or as a separate image. A watermark that is part of a scanned page image can't be removed this way.</p>
     `,
     howToUse: [
-      { step: 1, title: 'Upload watermarked file', description: 'Provide the PDF document showing commercial logos or security labels.' },
-      { step: 2, title: 'Define target watermark', description: 'Input the exact string to delete, or toggle translucent XObject image cleanup.' },
-      { step: 3, title: 'Run physical purge', description: 'Click execute to scrub the content operators with high fidelity.' },
+      { step: 1, title: 'Add your PDFs', description: 'Add one or more of your own watermarked PDF files.' },
+      { step: 2, title: 'Name the watermark', description: 'Type the exact watermark text, or turn on removal of transparent background images.' },
+      { step: 3, title: 'Remove and download', description: 'Run the tool and check the pages before you share the new files.' },
     ],
     useCases: [
-      { title: 'Archiving corporate assets', description: 'Remove expired "Confidential" or "Draft" watermarks for general public distribution.', icon: 'archive' },
-      { title: 'Clearing background clutter', description: 'Scrub heavy background pictures that distract readers from scanning text.', icon: 'eye' },
-      { title: 'Document reusing', description: 'Cleanse old page footer branding elements to apply new corporate templates easily.', icon: 'copy' },
+      { title: 'Draft to final', description: 'Remove your own "Draft" stamp once a document is approved.', icon: 'archive' },
+      { title: 'Outdated labels', description: 'Take out an expired "Confidential" label your organisation added before releasing a document.', icon: 'eye' },
+      { title: 'Rebranding', description: 'Clear your old background branding before applying a new template.', icon: 'copy' },
     ],
     faq: [
-      { question: 'Can the purged watermarks be recovered?', answer: 'No. Unlike visual masks, we rewrite the page binary stream to erase the operators, leaving no traces.' },
-      { question: 'Does it support complex gradients?', answer: 'If the watermark is stored as a separate text node or image XObject, the tool can isolate and physically wipe it.' },
-      { question: 'Will it modify normal page text?', answer: 'No. The scrubbing engine only target operators matching the specified watermark signature; regular text remains untouched.' },
+      { question: 'Can I remove watermarks from documents I downloaded?', answer: 'Only if you have the right to change them. Watermarks added by an author or publisher to protect their work must be left in place.' },
+      { question: 'Can it remove a watermark from a scan?', answer: 'No. If the watermark is part of the scanned image, there is no separate text or image object to remove.' },
+      { question: 'Will it change the normal text?', answer: 'It only removes text that matches the watermark you typed, so check that the watermark text is not also used in the body of the document.' },
     ],
   },
   'smart-data-redactor': {

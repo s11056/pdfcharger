@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: WorkflowPageProps): Promise<M
     return generateBaseMetadata({
         locale: validLocale,
         path: '/workflow',
+        // App workspace with almost no text of its own; the tool pages carry the explanations
+        noIndex: true,
         title: t('navigation.workflow') || 'Workflow',
         description: t('tagline') || 'Professional, secure, and free PDF tools for everyone.',
     });

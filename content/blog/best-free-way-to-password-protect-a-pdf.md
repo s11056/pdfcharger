@@ -1,6 +1,6 @@
 ---
-title: Best Free Way to Password-Protect a PDF of 2027
-description: How to add a password to a PDF for free in 2027 with 256-bit AES encryption, control printing and copying, and share it safely without uploading it.
+title: Best Free Way to Password-Protect a PDF
+description: How to add a password to a PDF for free with 256-bit AES encryption, control printing and copying, and share it safely without uploading it.
 date: 2026-11-18
 updated: 2026-11-30
 tools: [encrypt-pdf, change-permissions, decrypt-pdf, redact-pdf]
@@ -8,9 +8,9 @@ tools: [encrypt-pdf, change-permissions, decrypt-pdf, redact-pdf]
 
 Payslips, tax returns, medical results, contracts, customer lists: plenty of PDFs shouldn't be readable by whoever happens to get hold of them. Email gets forwarded, laptops get lost, and shared folders end up shared with more people than intended.
 
-A password on the PDF itself protects it wherever it ends up. Here's what a good PDF protection tool should offer in 2027, and how to do it for free with [PDFCharger's Encrypt PDF](/en/tools/encrypt-pdf/).
+A password on the PDF itself protects it wherever it ends up. Here's what a good PDF protection tool should offer, and how to do it for free with [PDFCharger's Encrypt PDF](/en/tools/encrypt-pdf/).
 
-## What the best free PDF password tool should do in 2027
+## What the best free PDF password tool should do
 
 ### Use strong encryption
 
@@ -105,4 +105,4 @@ If you email the same kind of document often, such as payslips to staff, invoice
 
 ## The short version
 
-The best free way to password-protect a PDF in 2027 uses 256-bit AES encryption, lets you set both open and permissions passwords, and never uploads your file. [PDFCharger's Encrypt PDF](/en/tools/encrypt-pdf/) does all three. Send the password separately, and redact anything that should never be seen at all.
+The best free way to password-protect a PDF uses 256-bit AES encryption, lets you set both open and permissions passwords, and never uploads your file. [PDFCharger's Encrypt PDF](/en/tools/encrypt-pdf/) does all three. Send the password separately, and redact anything that should never be seen at all.

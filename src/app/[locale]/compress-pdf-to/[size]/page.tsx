@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: PresetPageParams): Promise<Me
     title: content.title,
     description: content.metaDescription,
     keywords: content.keywords,
+    noIndex: !preset.indexed,
   });
 }
 

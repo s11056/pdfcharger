@@ -1010,7 +1010,7 @@
       "general": {
         "whatIs": {
           "question": "What is PDFCharger?",
-          "answer": "PDFCharger is a free, privacy-focused PDF toolkit that runs entirely in your browser. It offers 80+ professional tools for editing, converting, merging, splitting, and securing PDF files without uploading them to any server."
+          "answer": "PDFCharger is a free, privacy-focused PDF toolkit that runs entirely in your browser. It offers 130+ tools for editing, converting, merging, splitting, and securing PDF files without uploading them to any server."
         },
         "isFree": {
           "question": "Is PDFCharger really free?",
@@ -1038,7 +1038,7 @@
       "features": {
         "operations": {
           "question": "What PDF operations can I perform?",
-          "answer": "PDFCharger offers 67+ tools including: merge, split, compress, convert (to/from images, text, JSON), edit, annotate, sign, add watermarks, encrypt/decrypt, OCR, and many more."
+          "answer": "PDFCharger offers 130+ tools, including merge, split, compress, convert to and from Word, Excel, PowerPoint, images and e-books, edit text, sign, add watermarks, password-protect, redact, OCR and repair. The All Tools page lists them by category."
         },
         "merge": {
           "question": "Can I merge multiple PDF files?",
@@ -1050,7 +1050,7 @@
         },
         "edit": {
           "question": "Can I edit text in a PDF?",
-          "answer": "PDFCharger provides annotation and editing tools including highlighting, adding text, shapes, images, and signatures. For full text editing, the PDF Editor tool offers comprehensive annotation capabilities."
+          "answer": "Yes. Edit PDF lets you click into an existing paragraph and change the wording, font size and colour, and the lines re-wrap as you type. It works best on PDFs made from a word processor; scanned pages are images, so run OCR first or add new text on top."
         }
       },
       "technical": {
@@ -1060,7 +1060,7 @@
         },
         "sizeLimit": {
           "question": "Is there a file size limit?",
-          "answer": "Most tools support files up to 100MB, with some tools like merge and compress supporting up to 500MB. These limits are in place to ensure smooth performance in your browser."
+          "answer": "There is no fixed limit. Because files are processed on your own device, the practical limit is your device's memory: a few hundred megabytes is usually fine on a computer, while phones and older devices may struggle with very large or image-heavy files."
         },
         "slow": {
           "question": "Why is processing slow for large files?",
@@ -1074,7 +1074,7 @@
       "languages": {
         "supported": {
           "question": "What languages are supported?",
-          "answer": "PDFCharger is available in 9 languages: English, Japanese, Korean, Spanish, French, German, Chinese, Portuguese, and Arabic (with RTL support)."
+          "answer": "The interface is available in 18 languages, including Arabic and Hebrew with right-to-left layout. The detailed tool descriptions and guides are written in English first, so some text in other languages may still be in English."
         },
         "change": {
           "question": "How do I change the language?",
